@@ -60,4 +60,4 @@ These are Arma's own bindings, in their usual categories. In the Apache they do 
 
 **AH-64D HeliSim Cockpit Controls** has one binding per switch position, for switch panels: **Battery** Off and On, **APU** Off and On, each **Engine Start** switch at Ignition Override, Off and Start, the **Rotor Brake** at Off, Brake and Lock, and each **Power Lever** at Off, Idle and Fly.
 
-The flight controls are in **HeliSim Flight Controls**; see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}#2-flying).
+The flight controls are in **HeliSim Flight Controls**; see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}#flight-controls).

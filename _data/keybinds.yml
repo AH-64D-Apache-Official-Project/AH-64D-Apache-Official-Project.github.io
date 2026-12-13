@@ -76,6 +76,15 @@ fza_ah64_fcrSingleScan:
   group: Fire control radar
   keys: [Shift, R]
   desc: Starts a single radar scan, or stops a scan in progress.
+fza_ah64_fcrContinuousScan:
+  name: FCR Continuous Scan
+  group: Fire control radar
+  keys: [Ctrl, R]
+  desc: Starts a continuous radar scan, or changes a single scan to continuous. Pressed again, stops the scan. For the crew station with FCR as its sight.
+fza_ah64_fcrCued:
+  name: FCR Cued Search
+  group: Fire control radar
+  desc: Points the radar at the No. 1 RFI emitter and performs one scanburst on it. Needs the RFI.
 fza_ah64_fcrScanSize_W:
   name: FCR Scan Size Wide (W)
   group: Fire control radar
@@ -215,11 +224,16 @@ fza_ah64_collectiveEmergJett:
   name: Emergency Jettison
   group: Weapons
   desc: Jettisons all wing stores.
+fza_ah64_chaffConsent:
+  name: Chaff / Consent
+  group: Countermeasures
+  keys: [C]
+  desc: "US equipment: fires one chaff cartridge, with chaff at ARM. British equipment: fires chaff in MAN, or consents to a dispense in SEMI."
 fza_ah64_flare:
-  name: Deploy Flare
+  name: Flare / Emergency Dispense
   group: Countermeasures
   keys: [X]
-  desc: Fires one flare.
+  desc: "British equipment: fires a pair of flares in MAN, or the emergency program in SEMI and AUTO."
 fza_ah64_radialMenu:
   name: Radial Menu
   group: Radial menu
@@ -267,21 +281,6 @@ defaultAction:
   group: Game controls
   vanilla: true
   desc: Fires the weapon actioned in your crew station.
-launchCM:
-  name: Countermeasures
-  group: Game controls
-  vanilla: true
-  desc: Fires chaff.
-vehLockTargets:
-  name: Lock target
-  group: Game controls
-  vanilla: true
-  desc: Steps the radar's next-to-shoot target, for the crew station that owns the radar.
-ActiveSensorsToggle:
-  name: Toggle active sensors
-  group: Game controls
-  vanilla: true
-  desc: Starts or stops continuous radar scan, for the crew station that owns the radar.
 zoomIn:
   name: Zoom in
   group: Game controls

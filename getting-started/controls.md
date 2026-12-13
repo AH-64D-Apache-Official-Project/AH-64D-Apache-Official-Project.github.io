@@ -12,7 +12,7 @@ Bindings are set in **Options → Controls**, with the **Show** list selecting t
 | Category | Contents |
 |---|---|
 | Hatchet Interaction Framework | The cockpit cursor, for operating switches and buttons |
-| HeliSim Flight Controls | Cyclic, pedals, collective, trim and hold modes |
+| HeliSim Flight Controls | Cyclic, pedals, collective, trim, hold modes, parking brake and tail wheel lock |
 | AH-64D Official Project | Sights, weapons, radar, TADS and laser |
 | AH-64D Official Project: Cockpit Controls | One binding per cockpit switch and MPD button, for HOTAS and button boxes (optional) |
 | AH-64D HeliSim Cockpit Controls | Battery, APU, engine start switches, rotor brake and power levers as discrete positions, for switch panels (optional) |
@@ -36,21 +36,30 @@ With head tracking, the cursor follows the center of the view; a control is oper
 
 ## Flight controls
 
-HeliSim replaces the Arma helicopter controls. The bindings are in **HeliSim Flight Controls**; the matching control scheme is selected in [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
+HeliSim replaces the Arma helicopter controls. The bindings are in **HeliSim Flight Controls**. The cyclic and pedals have a set of bindings for each kind of input; the set last used on an axis has that axis, so inputs can be mixed.
 
 | Binding | Default | Notes |
 |---|---|---|
-| Cyclic Forward / Backward / Left / Right | <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> | Stick axes |
-| Pedal Left / Right | <kbd>Q</kbd> <kbd>E</kbd> | Rudder pedals or a twist axis |
+| Keyboard Pitch Forward / Backward, Keyboard Roll Left / Right | <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> | Keys. A rate command: a tap commands a slow pitch or roll rate, a hold a faster one, and on release the aircraft holds its attitude |
+| HOTAS/Gamepad Pitch Forward / Backward, HOTAS/Gamepad Roll Left / Right | unbound | Stick or gamepad axes: the cyclic position |
+| Mouse Pitch Forward / Backward, Mouse Roll Left / Right | unbound | Binding these flies the cyclic with the mouse, as a rate command in proportion to the mouse travel |
+| Keyboard/Gamepad Pedal Left / Right | <kbd>Q</kbd> <kbd>E</kbd> | Keys or gamepad buttons |
+| HOTAS Pedal Left / Right | unbound | Rudder pedals or a twist axis |
+| Mouse Pedal Left / Right | unbound | Pedals on the mouse |
 | Collective Up / Down | unbound | Analog: the throttle axis, one direction per binding |
 | Keyboard Collective Up / Down | <kbd>Left Shift</kbd> <kbd>Left Ctrl</kbd> | Keys: the collective moves while held |
 | Force Trim | unbound | Held to fly through the holds; released to set new trim references. Bound on a spring-centered stick |
 | Force Trim Reset | unbound | Zeroes the trim references and recenters the controls |
 | Attitude Hold / Altitude Hold / Hold Modes Off | unbound | See [Flight control modes]({{ '/flying/flight-control/' | relative_url }}) |
+| Parking Brake - Release/Set | unbound | Pilot. Sets or releases the parking brake; the handle in the cockpit can also be clicked |
+| Tail Wheel - Unlock/Lock | unbound | Locks or unlocks the tail wheel |
 | Sticky Control Interrupt | <kbd>Space</kbd> | Keyboard only: stops sticky cyclic and pedal inputs accumulating while held |
-| Control Input Visualizer: Toggle | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Overlay showing control positions |
+| Control Input Visualiser: Toggle | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Overlay showing control positions |
 
 The FD (flight director) bindings have no function in the AH-64D.
+
+> Stick, gamepad and mouse axes bound to the earlier **Cyclic** and **Pedal** bindings must be bound again on the HOTAS/Gamepad, HOTAS or Mouse bindings.
+{: .note}
 
 > A HOTAS throttle is bound to **Collective Up/Down**, not to the keyboard collective. Using both leaves the collective where the keys last set it.
 {: .caution}
@@ -69,7 +78,9 @@ The following bindings in **AH-64D Official Project** are the primary weapon and
 | {% include key.html id="fza_ah64_v30_sightSelectFCR" %} | Sight select – FCR |
 | {% include key.html id="fza_ah64_laserDesig" %} | Laser, while held |
 | {% include key.html id="fza_ah64_sightSlave" %} | Slave the sight to the acquisition source |
-| {% include key.html id="fza_ah64_flare" %} | One flare |
+| {% include key.html id="fza_ah64_fcrSingleScan" %} / {% include key.html id="fza_ah64_fcrContinuousScan" %} | FCR single or continuous scan |
+| {% include key.html id="fza_ah64_chaffConsent" %} | Chaff; British equipment: chaff or consent |
+| {% include key.html id="fza_ah64_flare" %} | British equipment: flares or the emergency program |
 | {% include key.html id="fza_ah64_symbologySelectUp" %} | Symbology select – transition/cruise |
 | {% include key.html id="fza_ah64_symbologySelectDown" %} | Symbology select – hover/bob-up |
 | {% include key.html id="fza_ah64_mpdCursorUp" %}, Down, Left, Right | [MPD cursor]({{ '/displays/mpd/' | relative_url }}#cursor) |
@@ -83,12 +94,11 @@ The complete list, with defaults, is in the [keybind reference]({{ '/reference/k
 | Arma binding | AH-64D function |
 |---|---|
 | Fire | Fires the weapon actioned in the crew station |
-| Countermeasures | Releases chaff |
-| Toggle active sensors | Starts or stops continuous radar scan, for the crew station that owns the radar |
-| Lock target | Steps the radar next-to-shoot target |
 | Zoom in / Zoom out | CPG: TADS field of view |
 | Night vision | CPG: cycles the TADS sensor and FLIR polarity |
 | Lights | Searchlight |
+
+Arma's **Countermeasures**, **Toggle active sensors** and **Lock target** bindings have no function in the aircraft.
 
 ## HOTAS and switch panels
 

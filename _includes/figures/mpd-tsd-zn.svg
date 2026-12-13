@@ -187,7 +187,6 @@
 <path d="M288.25 940.00 L361.75 940.00 L361.75 985.00 L288.25 985.00 L288.25 940.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"/>
 <text xml:space="preserve" x="294.25" y="971.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">ATK</text>
 <text xml:space="preserve" x="469.25" y="48.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">312</text>
-<text xml:space="preserve" x="469.25" y="971.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">360</text>
 <g clip-path="url(#c2)">
 </g>
 <path d="M394.25 10.00 L442.75 10.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>

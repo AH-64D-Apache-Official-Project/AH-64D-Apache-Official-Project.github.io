@@ -119,6 +119,12 @@ The following table provides a list of Warnings, Cautions and Advisories:
 | **UFD ADVISORY** | **DMS ADVISORY** | **CORRECTIVE ACTION** |
 | NONE | NONE | NONE |
 
+## Sound and rotor {#sound}
+
+The engine, rotor, APU, avionics and environment sounds, inside and outside the aircraft, follow HeliSim's engine and rotor state: the APU and its start, each engine's starter, a boom at light-off, an engine-out sound when an engine flames out, the rotor speed, and blade slap under load. A player who first sees an aircraft that is already running hears it running, without the start sounds.
+
+The main and tail rotors turn at HeliSim's rotor speed. Above 40% Nr the blades are drawn blurred.
+
 ## Rotor brake
 
 The aircraft is provided with a rotor brake. The rotor brake slows the rotor to a stop, or locks the rotor during high winds. Its default state is OFF. The RTR BRK switch on the power lever quadrant is a 3-position switch: OFF, BRK and LOCK. With the rotor brake in the LOCK position, a rotor lock start may be performed; with the rotor brake in LOCK, there is no increase in Np or Nr.

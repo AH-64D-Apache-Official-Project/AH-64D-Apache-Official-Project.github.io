@@ -15,7 +15,7 @@ The AH-64D mod requires four other mods. All five must be loaded on every client
 | [CBA_A3](https://steamcommunity.com/workshop/filedetails/?id=450814997), version 3.16 or later | Addon settings, key bindings and the event system |
 | [ACE3](https://steamcommunity.com/workshop/filedetails/?id=463939057) | Laser codes, Hellfire guidance and the rearm framework |
 | [Hatchet Interaction Framework](https://steamcommunity.com/workshop/filedetails/?id=2941986336) | The cockpit cursor, for operating switches and buttons |
-| [HeliSim Core](https://steamcommunity.com/workshop/filedetails/?id=3806917476), version 1.5.0 or later | The flight model and aircraft systems: engines, electrical, hydraulics, fuel, rotor |
+| HeliSim Core, version 1.6.0 or later: [BradMick's HeliSim Dev Branch](https://steamcommunity.com/workshop/filedetails/?id=3855063970) until 1.6.0 is released as [BradMick's HeliSim](https://steamcommunity.com/workshop/filedetails/?id=3806917476) | The flight model and aircraft systems: engines, electrical, hydraulics, fuel, rotor, wheels |
 | **AH-64D Apache Longbow** | This mod |
 
 ### Optional
@@ -53,7 +53,11 @@ Each release on [GitHub]({{ site.links.github }}/releases) is a zip containing `
 4. The introduction pop-up is displayed on first entry. The cockpit is dark with the battery off; the aircraft starts cold.
 {: .steps}
 
-If the aircraft is not listed in the editor, a required mod is not loaded. If cockpit controls do not respond, the Hatchet Interaction Framework is not loaded or its **Interact** binding is not set; see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}).
+If the aircraft is not listed in the editor, a required mod is not loaded. If the aircraft sits on the ground without its suspension, HeliSim Core is older than 1.6.0. If cockpit controls do not respond, the Hatchet Interaction Framework is not loaded or its **Interact** binding is not set; see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}).
+
+## In-game manual
+
+This manual is built into the mod, as it was at the mod's release, and works offline. It opens from the **AH-64 Misc → Manual** entry in the ACE interaction and self-interaction menus of the aircraft, with an entry for each section and page.
 
 ## Multiplayer
 

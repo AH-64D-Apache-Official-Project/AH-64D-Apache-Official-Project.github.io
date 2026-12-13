@@ -20,14 +20,14 @@ In the following checks, {{ P }} denotes the pilot (back seat), {{ C }} the copi
    2. GND ORIDE button – OFF.
    3. Weapons not actioned in the HAD – Verify.
 2. {{ B }} ASE – Safe.
-3. {{ P }} TAIL WHEEL button – Locked, light off (not simulated).
-4. {{ P }} PARK BRAKE – Released, handle in (not simulated).
+3. {{ P }} TAIL WHEEL button – Locked, light off.
+4. {{ P }} PARK BRAKE – Released, handle in.
 5. {{ B }} Power – Sufficient for the approach.
 {: .steps}
 
 ## After landing check
 
-1. {{ P }} TAIL WHEEL button – As desired (not simulated).
+1. {{ P }} TAIL WHEEL button – As desired.
 2. {{ P }} Exterior lights – As required.
 3. {{ B }} Avionics – As required (not simulated).
 {: .steps}
@@ -37,8 +37,8 @@ In the following checks, {{ P }} denotes the pilot (back seat), {{ C }} the copi
 1. {{ P }} APU – Start as follows:
    1. APU button – Press.
    2. UFD – Monitor for APU advisories.
-2. {{ P }} TAIL WHEEL button – Lock (not simulated).
-3. {{ P }} PARK BRAKE – Set (not simulated).
+2. {{ P }} TAIL WHEEL button – Lock.
+3. {{ P }} PARK BRAKE – Set.
 4. {{ B }} NVS MODE switch – OFF.
 5. {{ P }} Power levers – OFF, after the engines have cooled at IDLE for 2 minutes.
 6. {{ P }} TGT – Monitor.

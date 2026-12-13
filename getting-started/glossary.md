@@ -13,12 +13,13 @@ redirect_from:
 | ADU | Air defense unit; an FCR target class. |
 | ANTS | Alternate next-to-shoot: the second priority FCR target. |
 | APU | Auxiliary power unit. Provides electrical, hydraulic and pneumatic power for engine start. |
-| ASE | Aircraft survivability equipment: warning receivers, chaff, flares and IR jammer. |
+| ASE | Aircraft survivability equipment: warning receivers, the RFI, jammers, chaff and flares. |
 | ATM | Air targeting mode of the FCR. |
 | AWS | Area weapon system: the M230 chain gun, its turret and the ammunition handling system. |
 | BUCS | Back-up control system. |
 | C-SCOPE | FCR target symbols presented on the flight and weapon symbology formats and the VIDEO page. |
-| CAQ | Cursor acquisition: selection of the acquisition source on the TSD with the MPD cursor. |
+| CAQ | Cursor acquisition: selection of the acquisition source on the TSD, or of an RFI emitter, with the MPD cursor. |
+| CMDS | Countermeasure dispenser system: the British flare and chaff dispensers, in MAN, SEMI or AUTO. |
 | COM | Communications: the fixed action button and page for radio presets and tuning (not simulated). |
 | COORD | Coordinate data page. |
 | CPG | Copilot/gunner, front crew station. |
@@ -44,6 +45,7 @@ redirect_from:
 | GTM | Ground targeting mode of the FCR. |
 | HAD | High action display: the status message fields along the bottom of the flight and weapon symbology formats. |
 | HDU | Helmet display unit, in front of the crewmember's right eye. |
+| HIDAS | The British aircraft's defensive aids: RLWR, MWS, flares, chaff and the CMDS. |
 | HMD | Helmet mounted display; also the helmet sight. |
 | HMU | Hydromechanical unit: the engine's fuel control, in its accessory section. |
 | IAFS | Internal auxiliary fuel system ("Robbie"): a 663 lb fuel cell in the ammunition bay. |
@@ -56,6 +58,7 @@ redirect_from:
 | LOS | Line of sight. |
 | LRFD | Laser rangefinder/designator, in the TADS. |
 | LST | Laser spot tracker, in the TADS. |
+| MWS | Missile warning system, British equipment. |
 | MPD | Multipurpose display; two in each crew station. |
 | Ng | Gas generator speed, percent. |
 | Np | Power turbine speed, percent. |
@@ -67,8 +70,11 @@ redirect_from:
 | PLT | Pilot, rear crew station. |
 | PNVS | Pilot night vision sensor: the FLIR turret on top of the nose. |
 | RF | Radio frequency: the radar-guided Hellfire (AGM-114L). |
+| RFI | Radar frequency interferometer: passive radar emitter receiver on the radar mast. |
+| RJAM | Radar jammer, US equipment. |
 | RLWR | Radar and laser warning receiver. |
 | RMAP | Radar map mode of the FCR. |
+| RTM | Route menu: selects, deletes and reverses the TSD routes. |
 | SAL | Semi-active laser: the laser-guided Hellfire. |
 | SE | Single engine. |
 | SFR | Specific fuel range. |
@@ -79,6 +85,7 @@ redirect_from:
 | TPM | Terrain profile mode of the FCR. |
 | TRP | Target reference point: the center of four PF zones made on the ZN page. |
 | TRU | Transformer rectifier unit: converts AC from the generators to DC. Two are installed. |
+| TW | Tail wheel. |
 | TSD | Tactical situation display. |
 | UFD | Up-front display. |
 | VAB | Variable action button: the 24 MPD bezel buttons, T1–T6, B1–B6, L1–L6, R1–R6. |

@@ -48,6 +48,7 @@ The following table provides a list of Warnings, Cautions and Advisories:
 | HIGH RTR | HIGH ROTOR RPM | |
 | HYD FAIL | HYD FAILURE | 1. EMER HYD button – Press ON<br>2. LAND WITHOUT DELAY |
 | TAIL RTR | TAIL ROTOR HYD | LAND AS SOON AS POSSIBLE |
+| CONSENT | CMDS CONSENT | British equipment, CMDS in SEMI: a dispense is waiting for consent, with a tone. **Chaff / Consent** gives it; see [Survivability (ASE)]({{ '/weapons/ase/' | relative_url }}#cmds) |
 | **UFD CAUTION** | **MPD CAUTION** | **CORRECTIVE ACTION** |
 | GEN1 FAIL | GENERATOR 1 FAIL | LAND AS SOON AS PRACTICABLE |
 | GEN2 FAIL | GENERATOR 2 FAIL | LAND AS SOON AS PRACTICABLE |
@@ -96,7 +97,10 @@ The following table provides a list of Warnings, Cautions and Advisories:
 | RAD HOLD / BAR HOLD | RAD ALT HOLD / BAR ALT HOLD | |
 | HOVER DRIFT | HOVER DRIFT | |
 | RTR BRK ON | ROTOR BRAKE ON | |
-| TW LOCK SEL | TAIL WHEEL LOCK SEL | |
+| TW LOCK SEL | TAIL WHEEL LOCK SEL | On the ground, tail wheel locked |
+| TW UNLK SEL | TAIL WHL UNLK SEL | On the ground, tail wheel unlocked |
+| RDR JAM ON | RADAR JAMMER ON | The radar jammer is transmitting |
+| RFI FAULT | RFI FAULT | |
 | EXT1 EMPTY – EXT4 EMPTY | EXTERNAL 1–4 EMPTY | |
 | FCR FAULT | FCR FAULT | |
 | WPT APRCH / WPT PASSED | WAYPOINT APPROACH / WAYPOINT PASSED | |

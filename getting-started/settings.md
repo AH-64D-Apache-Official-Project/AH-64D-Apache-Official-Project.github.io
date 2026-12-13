@@ -1,7 +1,7 @@
 ---
 title: Addon settings
 lead: The options the AH-64D and HeliSim add to the Arma addon options, and their function.
-keywords: [settings, cba, addon options, realism, casual, mouse, keyboard, sticky, environment, volume, radial, rearm]
+keywords: [settings, cba, addon options, mouse, keyboard, gamepad, sticky, auto pedal, auto taxi, environment, volume, radial, rearm, seat lock, fuel rate]
 redirect_from:
   - /Settings.html
 ---
@@ -50,45 +50,59 @@ The settings are under **Esc → Options → Addon Options**: the aircraft's und
 
 ### Mission Planner
 
-Server settings, set by the mission maker or server administrator.
+Server settings, set by the mission maker or server administrator. The server's values apply to every player.
 
 | Setting | Default | Function |
 |---|---|---|
-| Rearm Mode | 30 Seconds | Time to apply a loadout from the [mission planner]({{ '/mission/planner/' | relative_url }}): **Instant**, a fixed **30 Seconds**, or **ACE Settings** (ACE rearm times). |
-| No Ammo Source Required | On | Pylons and gun ammunition can be changed without an ammunition source nearby. |
-| No Fuel Source Required | On | Fuel can be changed without a fuel source nearby. |
+| Rearm Mode | 30 Seconds | Time to apply a loadout from the [mission planner]({{ '/mission/planner/' | relative_url }}): **Instant**, a fixed **30 Seconds**, or **Per Item**, a time for each change; see [Applying a configuration]({{ '/mission/planner/' | relative_url }}#apply). |
+| No Ammo Source Required | On | Pylons and the gun can be changed without an ammunition source within the source distance. |
+| No Fuel Source Required | On | Fuel can be changed without a fuel source within the source distance. |
+| Source Distance | 25 m | How far an ammunition or fuel source can be from the aircraft for the planner to use it, 5 to 50 m. |
+| Fuel Rate | 8 L/s | The rate the planner refuels and defuels at in Per Item mode. |
+| Lock Seats During Pylon Changes | On | Locks every seat while a planner apply, or any other pylon change (Zeus, a script), reaches every machine, so nobody can get in and undo it. Off: someone getting in stops an apply. |
+| Rearm New Pylons | On | The planner loads the rockets and missiles it fits. Off: rocket and missile stations it fits or changes are fitted empty and are rearmed by hand from an ammunition source, and fired rockets and missiles are not reloaded. The gun and external tanks are not affected. |
+
+### Debug
+
+| Setting | Default | Function |
+|---|---|---|
+| Weapon Fire Debug Log | 0 | Writes weapon triggers, fire requests and shots to the RPT log, 0 (off) to 3, for troubleshooting. |
 
 ## BradMick's HeliSim {#helisim}
 
 These settings determine how the flight model responds to control inputs.
 
+There is one flight model for every player. The control scheme is chosen by the bindings: the keyboard, HOTAS/gamepad and mouse each have their own cyclic and pedal bindings in **HeliSim Flight Controls** (see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}#flight-controls)), and the settings below adjust them.
+
 ### Control scheme
 
 | Controls | Settings |
 |---|---|
-| Joystick, throttle and pedals | **Realistic**; **Keyboard Auto Pedal** off (it is on by default and operates in Realistic as well). Other keyboard and mouse options off. |
+| Joystick, throttle and pedals | The HOTAS bindings. **Keyboard/Gamepad & Mouse Auto Pedal** is ignored while the HOTAS pedal bindings have the pedals. |
 | Springless or force-feedback joystick | As above, plus **Springless Cyclic** (and **Springless Pedals** for springless pedals). |
-| Keyboard | **Casual**. **Keyboard Auto Pedal** and **Keyboard Auto Pitch** are on by default; **Keyboard Auto Roll** assists roll control. |
-| Mouse | **Casual**, **Mouse as Joystick**, and **Mouse Sensitivity** as required. |
+| Keyboard | The keyboard bindings. **Keyboard/Gamepad & Mouse Auto Pedal** and **Keyboard & Mouse Auto Taxi** are on by default. |
+| Gamepad | The HOTAS/Gamepad pitch and roll bindings on the sticks, and the Keyboard/Gamepad pedal bindings on buttons, worked by auto pedal. |
+| Mouse | The mouse bindings, with **Mouse Sensitivity** as required. |
 
 ### Options
 
 | Setting | Default | Function |
 |---|---|---|
-| Aircraft Realism Settings | Casual | **Casual** adds keyboard assists; **Realistic** is the unassisted flight model. |
 | Cyclic Center Trim Mode | Off | After a force trim release, the cyclic has no effect until returned to center. Prevents a control jump when the stick is not at the trim position. |
 | Pedal Center Trim Mode | Off | As above, for the pedals. |
 | Springless Cyclic | Off | Disables cyclic force trim, for sticks without a centering spring. |
 | Springless Pedals | Off | Disables pedal force trim; also disables heading hold. |
-| Keyboard Sticky Pitch / Roll / Yaw | Off | Keyboard input accumulates while the key is held instead of returning to center. Not used with a stick or gamepad. |
-| Keyboard Auto Pedal | On | Operates the pedals automatically, in either realism setting, in place of heading hold. Not compatible with Sticky Yaw. |
-| Keyboard Auto Pitch | On | Casual only. Holds the level-flight pitch attitude. |
-| Keyboard Auto Roll | Off | Casual only. The roll keys command a bank angle (up to 30°) and return to wings level when released. |
-| Mouse as Joystick | Off | The mouse controls the cyclic; freelook no longer moves the controls. Not used with a stick or gamepad. |
-| Mouse Sensitivity | 1.0 | Sensitivity for Mouse as Joystick, 0.1 to 1. |
-| Aircraft Environmental Settings | Europe - Summer | Base pressure altitude and temperature: Standard Day (sea level, 15 °C), Europe summer/winter (800 ft, 20 °C / 0 °C), Middle East (1,800 ft, 30 °C), Central Asia summer/winter (5,000 ft, 30 °C / −5 °C), Asia (3,100 ft, 25 °C). See [Environment simulation]({{ '/flying/flight-model/' | relative_url }}#environment-simulation). |
+| Mouse Sensitivity | 1.0 | Sensitivity of the mouse bindings, 0.1 to 1. |
+| Keyboard Sticky Pitch / Keyboard Sticky Roll | Off | Keyboard only. The key moves the control while held and leaves it there, in place of the rate command on that axis. Sticky Pitch and Auto Taxi exclude each other. |
+| Keyboard/Gamepad Sticky Yaw | Off | As above, for the keyboard or gamepad pedals. Sticky Yaw and Auto Pedal exclude each other. |
+| Keyboard/Gamepad & Mouse Auto Pedal | On | Works the pedals for keyboard, gamepad and mouse pedal input. A held pedal input commands a rate of yaw (a tap 15° per second, a hold 45°, on the wheels 20°). Released, it holds the heading in the hover, keeps the ball centered in forward flight and steers the taxi. Ignored while the HOTAS pedal bindings have the pedals. |
+| Keyboard & Mouse Auto Taxi | On | On the wheels, the forward and back pitch keys (or the mouse) hold a taxi speed of 6 kt forward or backward; released, the aircraft is brought to a stop. With the parking brake set, the cyclic is neutral. |
+| Aircraft Environmental Settings | Europe - Summer | Server setting: every aircraft in the mission uses the server's selection. Standard Day, or a summer and a winter selection for Europe, the Middle East, Central Asia and Asia. See [Environment simulation]({{ '/flying/flight-model/' | relative_url }}#environment-simulation). |
 | Enable VRS Warning | Off | On-screen warning as the aircraft approaches vortex ring state. See [Vortex ring state]({{ '/flying/flight-model/' | relative_url }}#vortex-ring-state). |
 | Rotor Model | Simple | **BET** is a higher-fidelity rotor model under development; Simple is used. |
-| Control Input Visualizer: Color Scheme | Default | Colors for the control input overlay. |
+| Control Input Visualiser: Colour Scheme | Default | Colors for the control input overlay. |
 
-The remaining HeliSim options (**Fixed Test Gross Weight**, **Disable Wind**, the debugging displays and the **Flight Log**) are for flight model testing and are left off for normal operation.
+The remaining HeliSim options (**Fixed Test Gross Weight**, **Disable Wind**, the debugging displays, the engine display, the forces readout and the **Flight Log**) are for flight model testing and are left off for normal operation.
+
+> HeliSim 1.6.0 removed **Aircraft Realism Settings** (Casual and Realistic), **Mouse as Joystick**, **Keyboard Auto Pitch** and **Keyboard Auto Roll**. Keyboard and mouse cyclic input is now a rate command, which replaces auto pitch and auto roll. A saved **Keyboard Sticky Yaw** selection is not carried over to **Keyboard/Gamepad Sticky Yaw**.
+{: .note}

@@ -44,7 +44,7 @@ SYS and ETF are not simulated.
 
 Engine torque and turbine gas temperature (TGT) are displayed as a vertical tape for each engine, with a digital readout above. In the center, the two power turbine speed (Np) tapes are displayed either side of the main rotor speed (Nr) tape, a chevron, which rests at 101% in flight. Gas generator speed (Ng) is displayed as a digital readout on the right. Hydraulic pressure for the primary (PRI), utility (UTIL) and accumulator (ACC) systems is displayed as digital readouts in the HYD PSI status window.
 
-The torque, TGT, Np and Ng indications are color coded: **green** in the normal range, **yellow** in a time-limited range, **red** beyond a maximum or below a minimum. The torque and TGT tapes widen as they rise: torque above 100% and above 115%, TGT above 810 °C. Ng is also displayed red below 63% with the engine running. The limits are listed in [Engines, drive train and rotor]({{ '/aircraft/engines/' | relative_url }}#indications-and-limits).
+The torque, TGT, Np and Ng indications are color coded: **green** in the normal range, **yellow** in a time-limited range, **red** beyond a maximum or below a minimum. The torque and TGT tapes widen as they rise: torque above 100% and above 115%, TGT above 810 °C. Ng at or below its 63% minimum, as displayed, is red and boxed. The limits are listed in [Engines, drive train and rotor]({{ '/aircraft/engines/' | relative_url }}#indications-and-limits).
 
 ### Limit markings
 

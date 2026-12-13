@@ -9,6 +9,16 @@ redirect_from:
 
 The UFD provides warning, caution, advisory, communications, fuel and other information within the instantaneous field of view of the crew. Each crew station has its own UFD. The UFD operates on battery power.
 
+## Start-up
+
+When power comes on, the UFD loads before it displays:
+
+1. Every line is blank while `NO COMMUNICATIONS WITH SP`{: .mpd} flashes three times on the middle line, then remains steady for approximately 2 seconds.
+2. The lines are filled in one at a time from the top: the five warning, caution and advisory lines, the four radio lines, then the bottom line.
+{: .steps}
+
+The UFD is complete approximately 7 seconds after power is applied. Removing battery and DC power resets it. An aircraft that already has power when a crew member first sees it (a hot start, a respawn, or joining a running aircraft) displays the complete UFD at once.
+
 <div class="ufd" role="img" aria-label="Example UFD with a caution, two advisories, the radio lines, fuel and clock">
 <pre>         |FWD FUEL LO  |ATT HOLD
          |             |TW LOCK SEL

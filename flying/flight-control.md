@@ -62,8 +62,8 @@ A collective input beyond a small breakout disengages altitude hold.
 
 Heading hold uses the pedals. Below 5 kt ground speed it holds heading; above that it blends into turn coordination, keeping the skid/slip ball centered so that turns are flown with cyclic alone. A pedal input overrides heading hold; a force trim release sets the new heading.
 
-**Springless Pedals** disables heading hold together with pedal force trim, and **Keyboard Auto Pedal** replaces it.
+**Springless Pedals** disables heading hold together with pedal force trim. With keyboard, gamepad or mouse pedals, **Keyboard/Gamepad & Mouse Auto Pedal** works the pedals instead.
 
 ## Keyboard assists
 
-The keyboard options in the HeliSim settings add their own assistance to the FMC. Auto pedal operates the pedals in either realism setting. In **Casual** only, auto pitch holds the level-flight attitude, and auto roll makes the roll keys command up to 30° of bank and returns the aircraft to wings level when released. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
+Keyboard and mouse cyclic input is a rate command: a key or the mouse commands a pitch or roll rate, and on release the aircraft holds the attitude it has. Once the aircraft has settled, the cyclic position the rate command holds is moved into the force trim. Auto pedal works keyboard, gamepad and mouse pedals the same way, as a rate of yaw. On the wheels, auto taxi makes the pitch keys or mouse hold a taxi speed of 6 kt. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim).

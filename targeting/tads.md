@@ -29,7 +29,7 @@ At a travel limit, the reticle flashes and the HAD displays `LIMITS`{: .mpd}.
 
 {% include key.html id="NightVision" %} cycles FLIR white-hot, FLIR black-hot, then DTV and DVO if the **NV Cycle Include DTV** and **NV Cycle Include DVO** settings are on, then FLIR. A damaged sensor is skipped. The selected sensor is displayed at the top left of the TADS symbology.
 
-With A3 Thermal Improvement loaded, its thermal image is used for the FLIR; the night vision binding then belongs to A3TI, and the sensor bindings operate only with the DTV or DVO selected.
+With A3 Thermal Improvement loaded, its key (<kbd>B</kbd> by default) operates in the sight with the DTV or DVO selected: white-hot, black-hot, then back to that sensor. While A3TI's image is on, the FLIR is the selected sensor, so the HDU, the MPDs, the symbology and the image auto tracker use the FLIR. The DTV and DVO bindings, and the radial menu's sensor options, turn A3TI off. The game's own FLIR remains available.
 
 With both cameras damaged, the HAD displays `TADS FAIL`{: .mpd}.
 
@@ -47,11 +47,13 @@ The four field of view bindings have no default key; zoom in and out, the [radia
 
 Brackets in the TADS reticle mark the area of the next narrower field of view.
 
+The FLIR Zoom field of view is a digital zoom: the Narrow picture enlarged two times.
+
 ## Linear motion compensator {#lmc}
 
 {% include key.html id="fza_ah64_tadsLHGLmc" %} turns the LMC on or off. The symbology displays LMC while it is on.
 
-- **LMC off**: the aim input slews the TADS, which stops when the input is released.
+- **LMC off**: the aim input slews the TADS, which stops when the input is released. From the cockpit view, the TADS then holds its direction in the world as the aircraft turns.
 - **LMC on**: the aim input sets a rate. The TADS continues at that rate after the input is released, matching a moving target. The LMC also compensates for the aircraft's own motion, using the current [range]({{ '/targeting/sights/' | relative_url }}#range), to hold the TADS on a ground point. A lased range gives the best result.
 
 The **LMC Sensitivity** [setting]({{ '/getting-started/settings/' | relative_url }}) scales the input. Slave overrides the LMC; when slave is released, the LMC continues from the TADS position.
@@ -85,6 +87,10 @@ In the FLIR, a running vehicle or a living person is white in white-hot and blac
 ### Track release
 
 The IAT returns to manual track when the TADS is slaved, when the laser spot tracker takes control of the TADS, without AC power, when the TADS is no longer the sight, or when the TADS becomes a night vision sensor.
+
+## In multiplayer
+
+The other crew station's TADS video, on its MPDs and HDU, looks at the point the TADS line of sight reaches in the world, sent by the crew station controlling the TADS. The pilot's TADS picture therefore stays on the CPG's aim point.
 
 ## Slave and laser spot tracker
 

@@ -41,17 +41,28 @@ Each crew station actions a weapon with its own weapon action switch (WAS):
 | {% include key.html id="fza_ah64_wasRkt" %} | Hydra 70 rockets |
 | {% include key.html id="fza_ah64_wasMsl" %} | AGM-114 Hellfire |
 
-Selecting the same weapon again de-actions it. The actioned weapon is displayed on the top line of the [HAD]({{ '/displays/ihadss/' | relative_url }}#had), right of center: `CGUN`{: .mpd} or `PGUN`{: .mpd}, `CRKT`{: .mpd} or `PRKT`{: .mpd}, `CMSL`{: .mpd} or `PMSL`{: .mpd}; the first letter identifies the crew station in control. The weapon is fired with the Arma **Fire** binding and aimed with the selected [sight]({{ '/targeting/sights/' | relative_url }}).
+Selecting the same weapon again de-actions it. The weapon is fired with the Arma **Fire** binding and aimed with the crew station's selected [sight]({{ '/targeting/sights/' | relative_url }}).
+
+The [HAD]({{ '/displays/ihadss/' | relative_url }}#had) presents two weapon fields in each crew station:
+
+- **Weapon control** (top line, right of center): the weapon the other crew station has actioned. The CPG sees `PGUN`{: .mpd}, `PRKT`{: .mpd} or `PMSL`{: .mpd}, the pilot `CGUN`{: .mpd}, `CRKT`{: .mpd} or `CMSL`{: .mpd}; both see `COOP`{: .mpd} in a cooperative rocket engagement. Blank when the other crew station has nothing actioned.
+- **Weapon status** (bottom line, right of center): the status of the crew station's own weapon; see [Weapon status](#weapon-status).
+
+The trigger fires only while the player is in a crew station, looking from the aircraft, and not using the map, a menu, chat or the radial menu. A click of the Hatchet cockpit cursor never fires.
+
+With missiles actioned, the trigger is held for 1 second before a missile is launched. Released sooner, no missile is launched.
 
 ## Sharing between crew stations
 
-One weapon is actioned at a time for the aircraft.
+Each crew station holds and fires its own weapon, at the same time as the other: the CPG can fire the gun while the pilot fires rockets, in multiplayer and single player.
 
-- The crew station that last actions a weapon takes it. If the pilot actions the gun while the CPG has missiles actioned, the CPG's missiles are de-actioned.
-- Both crew stations can action rockets together. With the CPG's sight TADS and the pilot's sight HMD, the rockets are fired cooperatively (`COOP`{: .mpd}): the CPG aims, and the pilot's steering and range are the CPG's.
-- With both crew stations holding rockets otherwise, the crew station that actioned them last aims.
+- A weapon belongs to one crew station at a time. The crew station that actions it last takes it, and the other crew station's is de-actioned. Actioned by both at the same moment, it goes to the CPG.
+- The exception is the cooperative rocket engagement (`COOP`{: .mpd}): both crew stations action rockets with the CPG's sight TADS. The CPG aims, and the pilot's steering and range are the CPG's; both crew stations can fire.
+- A crew station's weapon is de-actioned when its player leaves the seat.
 
-When the pilot holds a weapon, or the CPG seat has no player, the pilot fires it.
+Each crew station fires with its own WPN page settings (burst limit, rocket quantity), and its own inhibits are displayed on its HAD. RF and SAL missiles use the sight and range of the crew station holding them. Without a player CPG, the pilot aims every weapon.
+
+The rate of fire is held at the weapon's rate at any frame rate: approximately 550 rounds per minute for the gun, and a pair of rockets every 0.09 seconds.
 
 ## Inhibits
 

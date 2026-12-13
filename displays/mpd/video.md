@@ -33,7 +33,7 @@ Symbology is presented on the video in decluttered mode only.
 | `R1`{: .vab}–`R6`{: .vab} | | UNDERLAY: see below |
 | `B2`{: .vab} | `SYMB`{: .mpd} | NORM, or dimmed video for symbology contrast |
 | `B3`{: .vab} | `RESET`{: .mpd} | VIEW to NORM and COLOR to WHITE |
-| `B6`{: .vab} | `G/S`{: .mpd} | Grayscale reference strip |
+| `B6`{: .vab} | `G/S`{: .mpd} | Grayscale reference strip; VIEW is WIDE while it is displayed |
 
 VCR and SHARP are not simulated.
 
@@ -42,9 +42,9 @@ VCR and SHARP are not simulated.
 | Button | Underlay | Video | Symbology |
 |---|---|---|---|
 | `R1`{: .vab} | TADS | TADS FLIR or DTV, whichever is selected; none for the DVO | TADS |
-| `R2`{: .vab} | CPG SIGHT | The TADS with the CPG's sight TADS or FCR; otherwise the CPG's night vision | TADS, C-FCR or C-FLT |
+| `R2`{: .vab} | CPG SIGHT | The TADS with the CPG's sight TADS; with the CPG's sight FCR, the [FCR picture](#fcr-underlay) in RMAP or TPM, none in GTM or ATM; otherwise the CPG's night vision | TADS, C-FCR or C-FLT |
 | `R3`{: .vab} | CPG HMD | The CPG's night vision sensor | C-FLT |
-| `R4`{: .vab} | PLT SIGHT | The pilot's night vision; none with the pilot's sight FCR | P-FLT or P-FCR |
+| `R4`{: .vab} | PLT SIGHT | The pilot's night vision; with the pilot's sight FCR, the [FCR picture](#fcr-underlay) in RMAP or TPM, none in GTM or ATM | P-FLT or P-FCR |
 | `R5`{: .vab} | PLT HMD | The pilot's night vision sensor | P-FLT |
 | `R6`{: .vab} | NO VIDEO | None | |
 
@@ -54,4 +54,8 @@ A night vision underlay displays no video while that crew station's NVS MODE swi
 
 ## Underlay
 
-The selected underlay is also displayed beneath every other page on that MPD (for example, the TADS behind the TSD or WPN page). NO VIDEO removes it. Each MPD has its own underlay and settings.
+The selected underlay is also displayed beneath every other page on that MPD (for example, the TADS behind the TSD or WPN page), except the FCR page. NO VIDEO removes it. Each MPD has its own underlay and settings.
+
+### FCR picture {#fcr-underlay}
+
+With CPG SIGHT or PLT SIGHT selected, and that crew station's sight FCR in RMAP or TPM, the underlay is the radar picture: the RMAP terrain image or the TPM terrain shading. VIEW, COLOR and SYMB apply to it as to sensor video; NORM matches the FCR page. In GTM and ATM the FCR gives no video.

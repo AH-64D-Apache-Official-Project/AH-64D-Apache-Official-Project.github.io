@@ -38,7 +38,11 @@ Lines, engagement areas, zones and routes cannot be placed in the editor. They a
 The **AH-64D BLOCK I** is placed from **BLUFOR → AH-64D Official Project → Helicopters**. Its options are described in [Variants and configuration]({{ '/aircraft/variants/' | relative_url }}):
 
 - **Appearance**: livery, radar, British mission equipment, IAFS or 1,200-round magazine.
-- **Attributes**: tail number, a loadout from the [mission planner]({{ '/mission/planner/' | relative_url }}) in JSON, and the pylons with their presets.
+- **Attributes**: tail number, a loadout in JSON (**Loadout Config**), and the pylons with their presets.
+
+**Loadout Config** takes the JSON exported from the [mission planner]({{ '/mission/planner/' | relative_url }})'s CONFIG MANAGER or from the loadout website, or a planner DTC. A loadout sets the pylons as the planner applies them, the gun, the mission equipment and the fuel, as a share of the tanks fitted. A tail number in the JSON paints the tail unless the **Tail Number** attribute is set. A DTC is staged for MASTER LOAD on the DTU page.
+
+Pylons set to the pilot's station in the pylon editor are moved to the gunner's as they are set, with a notification: the wing stores belong to the CPG's turret.
 
 The aircraft starts cold: battery off, rotor stopped. The mission allows time for [start-up]({{ '/flying/startup/' | relative_url }}).
 
@@ -58,11 +62,14 @@ Set in **Addon Options → Server** (or the mission settings) so that every play
 
 | Setting | Effect |
 |---|---|
-| Mission Planner → Rearm Mode | Time to apply a planner loadout: instant, 30 seconds, or ACE rearm times |
+| Mission Planner → Rearm Mode | Time to apply a planner loadout: instant, 30 seconds, or per item |
 | Mission Planner → No Ammo Source Required / No Fuel Source Required | Whether the planner requires an ammunition or fuel source nearby. Both off requires a FARP. |
+| Mission Planner → Source Distance / Fuel Rate | How far a source can be, and the refuel rate in Per Item mode |
+| Mission Planner → Lock Seats During Pylon Changes | Locks the seats while a pylon change reaches every machine |
+| Mission Planner → Rearm New Pylons | Off: rockets and missiles are rearmed by hand after a planner apply |
 | Animations → Air Data Probe and Rotor Swashplate | Cosmetic; can be disabled on busy servers |
 
-The HeliSim flight model options are client settings. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}).
+The HeliSim flight model options are client settings, except **Aircraft Environmental Settings**, which is the server's. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}).
 
 ## Zeus
 

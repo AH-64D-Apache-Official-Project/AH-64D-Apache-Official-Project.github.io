@@ -11,7 +11,7 @@ The mod adds one aircraft, the **AH-64D BLOCK I**, under **BLUFOR → AH-64D Off
 | Option | Default | Effect |
 |---|---|---|
 | Fire control radar | Not installed | The radar on the mast. Without it there is no [FCR]({{ '/targeting/fcr/' | relative_url }}) sight, no FCR page and no radar-guided Hellfire targeting. Adds weight. |
-| Mission equipment | US | **US**: IR jammer and chaff. **British**: flares, missile warning system and chaff; no IR jammer. See [Survivability]({{ '/weapons/ase/' | relative_url }}). |
+| Mission equipment | US | **US**: IR jammer, radar jammer and chaff. **British** (HIDAS): flares, missile warning system, chaff and the CMDS; no jammers. With the radar, both have the RFI. See [Survivability]({{ '/weapons/ase/' | relative_url }}). |
 | IAFS or 1,200-round magazine | IAFS | The IAFS installs a 663 lb fuel cell in the ammunition bay and limits the gun to 300 rounds. The 1,200-round magazine replaces it, with no auxiliary fuel. |
 | Livery | Default | Fifteen schemes; see below. |
 | Tail number | None | Up to five digits on the tail. |
@@ -33,7 +33,7 @@ The mod adds one aircraft, the **AH-64D BLOCK I**, under **BLUFOR → AH-64D Off
 | Attribute | Function |
 |---|---|
 | Tail number | Up to five digits. A space leaves a position blank; characters other than 0–9 are left blank. |
-| Loadout Config | A complete loadout in JSON (radar, IAFS, fuel and pylons), applied at mission start. Left empty unless a loadout is supplied. |
+| Loadout Config | A complete loadout in JSON (radar, IAFS, mission equipment, fuel, pylons and tail number), applied at mission start, as exported from the mission planner's CONFIG MANAGER; or a planner DTC, staged for MASTER LOAD. Left empty unless a loadout is supplied. See [Mission editor]({{ '/mission/editor/' | relative_url }}#aircraft). |
 | Pylons | The Arma pylon editor, with the presets **Combat Support**, **Combat Support (FCR)**, **Heavy Attack**, **Heavy Attack (FCR)**, **COIN** and **Empty**. |
 
 ![The pylon editor, showing which slot is which rocket zone or missile rail](/images/screenshots/pylonMenu.jpg)

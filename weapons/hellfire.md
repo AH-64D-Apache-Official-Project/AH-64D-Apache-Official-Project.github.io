@@ -14,7 +14,7 @@ redirect_from:
 |---|---|---|
 | AGM-114K | Laser (SAL2) | Anti-armor |
 | AGM-114K2A | Laser (SAL2) | Anti-armor, with a blast-fragmentation sleeve for personnel and soft targets |
-| AGM-114N | Laser (SAL2) | Blast, for structures and bunkers |
+| AGM-114N | Laser (SAL2) | Blast, for structures, bunkers and personnel; see [AGM-114N blast](#blast) |
 | AGM-114FA | Laser (SAL1) | Earlier seeker, with a blast-fragmentation sleeve |
 | AGM-114L | Radar (RF) | Anti-armor, fire-and-forget; requires the [fire control radar]({{ '/targeting/fcr/' | relative_url }}) or a TADS handover |
 
@@ -59,7 +59,7 @@ A target is engaged with a SAL Hellfire using the following sequence, known as S
 5. **Messages**: verify the trajectory (DIR, LO or HI), the mode (NORM, MAN or RIPL) and the constraints box.
 {: .steps}
 
-Fire with the weapon trigger and lase the target until impact. The HAD counts down the time of flight as `HF TOF=nn`{: .mpd}.
+Hold the weapon trigger for 1 second to launch, and lase the target until impact. The HAD counts down the time of flight as `HF TOF=nn`{: .mpd}.
 
 | HAD | Meaning |
 |---|---|
@@ -90,14 +90,16 @@ Orient the aircraft toward the threat, then engage the target with an RF Hellfir
 
 1. **Sight**: select FCR {% include key.html id="fza_ah64_v30_sightSelectFCR" %}.
    1. Conduct a single scan {% include key.html id="fza_ah64_fcrSingleScan" %}.
-   2. Select the desired next-to-shoot (NTS) target {% include key.html id="vehLockTargets" %}.
+   2. Select the desired next-to-shoot (NTS) target: `L1`{: .vab} NTS on the FCR page, or the target with the [MPD cursor]({{ '/displays/mpd/fcr/' | relative_url }}#cursor).
 2. **Weapon**: WAS the missiles {% include key.html id="fza_ah64_wasMsl" %}.
 3. **Armed**: arm the aircraft with the A/S button on the armament panel, and verify the ARMED indication on the WPN page.
 4. **Range**: verify the range is outside the minimum (500 m) and within the maximum: 6,000 m for a stationary target, 8,000 m for a moving target.
 5. **Messages**: verify the constraints box. The target must be within 20° of the nose and the aircraft within 20° of bank; outside these limits the HAD displays YAW LIMIT or ROLL LIMIT.
 {: .steps}
 
-Fire with the weapon trigger. The missile is launched at the NTS target.
+Hold the weapon trigger for 1 second to launch. The missile is launched at the NTS target.
+
+Against a moving target, the missile is launched toward where the target will be, allowing for the age of the last radar scan. If the seeker loses its track, it continues along the target's last velocity for 3 seconds.
 
 ### RF Hellfire with a TADS handover
 
@@ -105,8 +107,19 @@ The CPG can engage a target acquired with the TADS:
 
 1. TADS – Select as sight; RF missiles – Select.
 2. Target – Lase continuously. After 2.5 to 5 seconds the target data is handed over to the missile; until then the HAD displays `TARGET DATA?`{: .mpd}.
-3. Weapon trigger – Fire. The handover is retained until the missile is fired, the weapon is changed or the TADS is deselected.
+3. Weapon trigger – Hold for 1 second to fire. The handover is retained until the missile is fired, the weapon is changed or the TADS is deselected.
 {: .steps}
+
+## AGM-114N blast {#blast}
+
+The AGM-114N's blast is worked out against each person near the burst:
+
+- Full damage within 8 m, falling off to none at 20 m.
+- Each wall or fold of terrain between the burst and a person halves the damage rather than blocking it.
+- Inside the building the missile hits, the blast carries through the rooms.
+- Crews of unarmored vehicles and aircraft take half, static weapon crews full, and tank and APC crews none unless turned out.
+
+The missile's own explosion, with a radius of 6 m, damages vehicles and structures. With ACE medical, the blast is applied through ACE as explosive damage.
 
 ## Inhibits
 

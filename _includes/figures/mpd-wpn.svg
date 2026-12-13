@@ -127,9 +127,6 @@
 <text xml:space="preserve" x="888.00" y="669.48" font-size="32.47" textLength="82.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">LRFD</text>
 <path d="M882.00 682.50 L976.00 682.50 L976.00 727.50 L882.00 727.50 L882.00 682.50" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"/>
 <text xml:space="preserve" x="888.00" y="714.48" font-size="32.47" textLength="82.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">LAST</text>
-<text xml:space="preserve" x="908.50" y="784.48" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">ACQ</text>
-<text xml:space="preserve" x="908.50" y="829.48" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">FXD</text>
-<path d="M902.50 797.50 L976.00 797.50 L976.00 842.50 L902.50 842.50 L902.50 797.50" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"/>
 <text xml:space="preserve" x="738.25" y="926.98" font-size="32.47" textLength="143.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">MANRNG&gt;</text>
 <text xml:space="preserve" x="769.00" y="971.98" font-size="32.47" textLength="82.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">3000</text>
 <text xml:space="preserve" x="299.25" y="971.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">GUN</text>
@@ -341,14 +338,6 @@
 <path d="M750.00 260.00 L750.00 310.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M660.00 240.00 L730.00 240.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M660.00 330.00 L730.00 330.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M440.00 601.00 L440.30 597.53 L441.21 594.16 L442.68 591.00 L444.68 588.14 L447.14 585.68 L450.00 583.68 L453.16 582.21 L456.53 581.30 L460.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M560.00 601.00 L559.70 597.53 L558.79 594.16 L557.32 591.00 L555.32 588.14 L552.86 585.68 L550.00 583.68 L546.84 582.21 L543.47 581.30 L540.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M440.00 721.00 L440.30 724.47 L441.21 727.84 L442.68 731.00 L444.68 733.86 L447.14 736.32 L450.00 738.32 L453.16 739.79 L456.53 740.70 L460.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M560.00 721.00 L559.70 724.47 L558.79 727.84 L557.32 731.00 L555.32 733.86 L552.86 736.32 L550.00 738.32 L546.84 739.79 L543.47 740.70 L540.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M440.00 601.00 L440.00 721.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M560.00 601.00 L560.00 721.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M460.00 581.00 L540.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M460.00 741.00 L540.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
 <text xml:space="preserve" x="263.75" y="151.98" font-size="32.47" textLength="102.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">SIGHT</text>
 <text xml:space="preserve" x="274.00" y="196.98" font-size="32.47" textLength="82.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">TADS</text>
 <text xml:space="preserve" x="654.25" y="151.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">ACQ</text>
@@ -357,8 +346,16 @@
 <text xml:space="preserve" x="294.75" y="316.98" font-size="32.47" textLength="20.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">B</text>
 <text xml:space="preserve" x="654.00" y="271.98" font-size="32.47" textLength="82.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">LRFD</text>
 <text xml:space="preserve" x="684.75" y="316.98" font-size="32.47" textLength="20.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">A</text>
-<text xml:space="preserve" x="479.50" y="666.98" font-size="32.47" textLength="41.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">30</text>
+<path d="M440.00 601.00 L440.30 597.53 L441.21 594.16 L442.68 591.00 L444.68 588.14 L447.14 585.68 L450.00 583.68 L453.16 582.21 L456.53 581.30 L460.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.00 601.00 L559.70 597.53 L558.79 594.16 L557.32 591.00 L555.32 588.14 L552.86 585.68 L550.00 583.68 L546.84 582.21 L543.47 581.30 L540.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440.00 721.00 L440.30 724.47 L441.21 727.84 L442.68 731.00 L444.68 733.86 L447.14 736.32 L450.00 738.32 L453.16 739.79 L456.53 740.70 L460.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.00 721.00 L559.70 724.47 L558.79 727.84 L557.32 731.00 L555.32 733.86 L552.86 736.32 L550.00 738.32 L546.84 739.79 L543.47 740.70 L540.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440.00 601.00 L440.00 721.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.00 601.00 L560.00 721.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.00 581.00 L540.00 581.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.00 741.00 L540.00 741.00" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round"/>
 <text xml:space="preserve" x="448.75" y="621.98" font-size="32.47" textLength="102.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">CHAFF</text>
+<text xml:space="preserve" x="479.50" y="666.98" font-size="32.47" textLength="41.00" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">30</text>
 <path d="M469.25 690.00 L530.75 690.00 L530.75 735.00 L469.25 735.00 Z" fill="#ffff00" fill-opacity="1.00"/>
 <text xml:space="preserve" x="469.25" y="721.98" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#000000" fill-opacity="1.00">ARM</text>
 <path d="M430.00 100.00 L432.70 90.00 L450.00 100.00 Z" fill="#ffff00" fill-opacity="1.00"/>
@@ -426,6 +423,11 @@
 <text xml:space="preserve" x="544.75" y="891.98" font-size="32.47" textLength="20.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">C</text>
 <text xml:space="preserve" x="654.75" y="846.98" font-size="32.47" textLength="20.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">4</text>
 <text xml:space="preserve" x="654.75" y="891.98" font-size="32.47" textLength="20.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">D</text>
+<path d="M908.50 756.00 L970.00 756.00 L970.00 794.00 L908.50 794.00 Z" fill="#000000" fill-opacity="1.00"/>
+<path d="M902.50 797.50 L976.00 797.50 L976.00 842.50 L902.50 842.50 Z" fill="#000000" fill-opacity="1.00"/>
+<text xml:space="preserve" x="908.50" y="784.48" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">ACQ</text>
+<text xml:space="preserve" x="908.50" y="829.48" font-size="32.47" textLength="61.50" lengthAdjust="spacingAndGlyphs" fill="#33ff00" fill-opacity="1.00">FXD</text>
+<path d="M902.50 797.50 L976.00 797.50 L976.00 842.50 L902.50 842.50 L902.50 797.50" fill="none" stroke="#33ff00" stroke-opacity="1.00" stroke-width="2.30" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g class="co" data-n="1"><circle cx="315.0" cy="101.0" r="6.5" fill="#ffb547" stroke="#000" stroke-width="2.5"/><circle cx="315.0" cy="-325.0" r="25" fill="#ffb547" stroke="#000" stroke-width="3"/><text x="315.0" y="-316.0" fill="#111" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="26" text-anchor="middle">1</text></g>
 <g class="co" data-n="2"><circle cx="500.0" cy="73.0" r="6.5" fill="#ffb547" stroke="#000" stroke-width="2.5"/><circle cx="500.0" cy="-325.0" r="25" fill="#ffb547" stroke="#000" stroke-width="3"/><text x="500.0" y="-316.0" fill="#111" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="26" text-anchor="middle">2</text></g>

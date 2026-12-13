@@ -21,6 +21,7 @@ state:
     MFD_TEXT_IND_TSD_ROOT_WPETA: '1:35'
     MFD_TEXT_IND_TSD_ROOT_WIND: 270° /12
     MFD_TEXT_IND_TSD_ACQ_SRC: W02
+    MFD_TEXT_IND_TSD_WPT_HDG: '318'
   tsd:
     scale: 10000
     lines:

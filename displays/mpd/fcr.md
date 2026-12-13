@@ -36,7 +36,7 @@ While the FCR is transmitting, the scan wiper symbol moves across the scan secto
 | Total target count status window, top right | Total number of targets detected within the scanburst |
 | HAD sight select status and range and range source status fields, bottom left | Selected sight (such as `C-FCR`{: .mpd}, `P-HMD`{: .mpd}, `TADS`{: .mpd}, or `TADSL`{: .mpd} when linked) and the range with its source. See [Sights and acquisition]({{ '/targeting/sights/' | relative_url }}) |
 | FOR symbols, bottom center | Field of regard, with the field of view box (TADS line of sight) and the cued LOS dot (acquisition source) |
-| HAD weapon status field, bottom right | The actioned weapon: for the pilot, its status (rounds, rocket type and quantity, or missile trajectory and mode); for the CPG, `CGUN`{: .mpd}, `CRKT`{: .mpd} or `CMSL`{: .mpd}; `COOP`{: .mpd} in a cooperative rocket engagement |
+| HAD weapon control and weapon status fields, bottom right | As on the [HAD]({{ '/displays/ihadss/' | relative_url }}#had): the weapon the other crew station has actioned (`COOP`{: .mpd} in a cooperative rocket engagement), and the status of this crew station's own weapon |
 | Elevation scale, lower left | Antenna elevation pointer; fixed (ELEV is AUTO) |
 
 ## Buttons
@@ -44,17 +44,17 @@ While the FCR is transmitting, the scan wiper symbol moves across the scan secto
 | Button | Label | Function |
 |---|---|---|
 | `T1`{: .vab} | `C SCP`{: .mpd} | Presents the FCR target symbols in the C-scope format on that crew station's flight and weapon symbology formats, or in the TADS video when selected. Boxed when on. Crewstation independent. |
-| `L1`{: .vab} | `NTS`{: .mpd} | Steps the next-to-shoot to the next target; equivalent to the Arma **Lock target** binding |
+| `L1`{: .vab} | `NTS`{: .mpd} | Steps the next-to-shoot to the next target |
 | `L2`{: .vab} / `R2`{: .vab} | arrows | Slews the scan centerline left or right. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}#centerline) |
 | `L4`{: .vab} | `TGT`{: .mpd} | Selects [TGT](#tgt), for storing radar targets as target points; boxed while selected |
 | `L5`{: .vab} | `ALL`{: .mpd} | With TGT selected: stores every target symbol on the page |
-| `R1`{: .vab} | `ZOOM`{: .mpd} | GTM only: [zoom](#zoom) on an area selected with the cursor, or return |
+| `R1`{: .vab} | `ZOOM`{: .mpd} | GTM and RMAP: [zoom](#zoom) on an area selected with the cursor, or return |
 | `R6`{: .vab} | `ACQ`{: .mpd} | [Acquisition source]({{ '/targeting/sights/' | relative_url }}#acq) list |
 | `B1`{: .vab} | | MENU page |
 
 NTS, TGT, RF HO and the arrows are displayed only with FCR as the sight. NTS and the arrows operate only for the crew station that [owns the radar]({{ '/targeting/fcr/' | relative_url }}#owner).
 
-UTIL, RF HO and ELEV are not simulated, nor is ZOOM in RMAP.
+UTIL, RF HO and ELEV are not simulated.
 
 ## Target selection with the cursor {#cursor}
 
@@ -80,7 +80,7 @@ Targets are stored at the next free number from `T01`{: .mpd} to `T50`{: .mpd}. 
 
 ## ZOOM {#zoom}
 
-In GTM, `R1`{: .vab} ZOOM places a white box with an X on the cursor, sized by the scan size. The box is placed over the area of interest and Cursor Enter pressed: the page enlarges that area, approximately six times in a wide scan. Outside the target area the normal cursor is displayed. ZOOM again returns to the full display.
+In GTM and RMAP, `R1`{: .vab} ZOOM places a white box with an X on the cursor, sized by the scan size. The box is placed over the area of interest and Cursor Enter pressed: the page enlarges that area, approximately six times in a wide scan. Outside the target area the normal cursor is displayed. Targets can be selected with the cursor while zoomed. In RMAP the terrain image and targets are enlarged inside a white bordered square, and the scan lines, scan wiper and edge mask are removed. ZOOM again returns to the full display.
 
 ## Target symbols
 
@@ -101,7 +101,11 @@ FCR target symbols indicate the target type and whether it is moving or stationa
 
 The 1.5 km distinction selects the symbol only; it does not determine the missile launch mode.
 
-The active [zones]({{ '/targeting/fcr/' | relative_url }}#zones) are presented on the GTM and ATM formats as on the TSD: the active priority fire (PF) zone in white, active no fire (NF) zones in yellow. They are not presented in RMAP.
+The active [zones]({{ '/targeting/fcr/' | relative_url }}#zones) are presented on the GTM and ATM formats as on the TSD: the active priority fire (PF) zone in white, active no fire (NF) zones in yellow, both with alternating dashes. They are not presented in RMAP.
+
+### RFI symbols
+
+With the [RFI]({{ '/weapons/ase/' | relative_url }}#rfi) on, RFI emitters are presented around the GTM sector and the ATM circle at their bearing, with the same symbols as on the ASE page: the No. 1 emitter with a homeplate, acquisition and track boxed, launch flashing, the selected emitter in inverse video. An emitter merged with a radar target is presented by the target, as an air defense unit with the emitter's characters; around the scope only its No. 1 or selected homeplate remains. Selecting an RFI symbol with the cursor slews the centerline to it; see [RFI cued search]({{ '/targeting/fcr/' | relative_url }}#cued).
 
 | Symbol | Meaning |
 |---|---|
@@ -116,7 +120,9 @@ The radar also detects clutter: false ground returns, two or three at a time, di
 
 ## RMAP
 
-The radar map is the GTM page with an image of terrain return strength behind the targets: brighter for a stronger return, black where terrain is masked from the radar. The near half, to 4 km, is painted during the near bar; the far half, 4 to 8 km, during the far bar. The image remains after a scan until the next scan starts.
+The radar map is the GTM page with an image of terrain return strength behind the targets: brighter for a stronger return, black where terrain is masked from the radar. The near half, to 4 km, is painted during the near bar; the far half, 4 to 8 km, during the far bar. The image remains after a scan until the next scan starts, and is kept when the page is left and reselected.
+
+The RMAP and TPM pictures can also be displayed beneath other MPD pages as the video underlay; see [VIDEO]({{ '/displays/mpd/video/' | relative_url }}#fcr-underlay). The FCR page itself has no video underlay.
 
 Selecting RMAP again toggles the image. The buttons are as in GTM.
 

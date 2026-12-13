@@ -23,7 +23,7 @@ In the following checks, {{ P }} denotes the pilot (back seat), {{ C }} the copi
 
 1. {{ P }} MSTR IGN switch – BATT.
 2. {{ P }} Searchlight – As required.
-3. {{ P }} TAIL WHEEL button – Lock (not simulated).
+3. {{ P }} TAIL WHEEL button – Lock.
 4. FIRE DET/EXTG panel TEST switch – Test as follows:
    1. {{ P }} Position 1 – MSTR WARN, ENG 1, APU and ENG 2 FIRE buttons are illuminated, a DECK FIRE warning is displayed on the UFD and the voice warning system is activated.
    2. {{ C }} Position 2 – MSTR WARN, ENG 1, APU and ENG 2 FIRE and DISCH buttons are illuminated, a DECK FIRE warning is displayed on the UFD and the voice warning system is activated.
@@ -92,8 +92,8 @@ Not simulated.
    1. A/S button – SAFE.
    2. GND ORIDE button – OFF.
    3. Weapons not actioned – Verify.
-2. {{ P }} TAIL WHEEL button – Lock (not simulated).
-3. {{ P }} PARK BRAKE – As desired (not simulated).
+2. {{ P }} TAIL WHEEL button – Lock.
+3. {{ P }} PARK BRAKE – As desired.
 4. {{ P }} Power levers – FLY.
 5. {{ B }} Systems – Check as follows:
    1. FUEL page options – As desired.

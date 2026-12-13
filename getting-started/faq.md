@@ -18,7 +18,7 @@ Every cockpit switch and MPD button has a binding under **AH-64D Official Projec
 See [Start-up]({{ '/flying/startup/' | relative_url }}).
 
 **The mod does not load, or the aircraft is not listed.**
-A required mod is not loaded. HeliSim Core 1.5.0 or later and CBA_A3 3.16 or later are required. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
+A required mod is not loaded. HeliSim Core 1.6.0 or later and CBA_A3 3.16 or later are required. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
 
 **The UFD displays `VERS MISM`{: .mpd}.**
 The mod's files are from different builds. The files are verified in Steam, or the release is reinstalled. See [DMS]({{ '/displays/mpd/dms/' | relative_url }}#ver).
@@ -54,16 +54,16 @@ With head tracking, the Hatchet cursor follows the view: a switch is operated by
 In the editor with the **Pylons** attribute, in the field with ACE or the mission planner, or with Zeus Enhanced. See [Rearm and refuel]({{ '/mission/rearm/' | relative_url }}).
 
 <span id="pilot-weapons"></span>**Stores loaded on the pilot move to the CPG.**
-In Arma, wing stores belong to the CPG's turret. The pilot actions and fires them with the weapon action switch. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}).
+In Arma, wing stores belong to the CPG's turret. Stores put on the pilot's station (in Eden, by Zeus or by a script) are moved back to the CPG's, where both crew stations can fire them. With both seats occupied they cannot be moved: the crew is told, and they move when one crew member gets out. The pilot actions and fires them with the weapon action switch. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}).
 
 **No weapon fires on the ground.**
 On the ground the aircraft is held safe until GND ORIDE is selected, and it must be armed. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}).
 
 <span id="radar-salute"></span>**Operating the radar.**
-The radar must be installed. FCR is selected as the sight, then {% include key.html id="fza_ah64_fcrSingleScan" %} for a single scan or {% include key.html id="ActiveSensorsToggle" %} for continuous scan. On the ground, GND ORIDE is required. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}).
+The radar must be installed. FCR is selected as the sight, then {% include key.html id="fza_ah64_fcrSingleScan" %} for a single scan or {% include key.html id="fza_ah64_fcrContinuousScan" %} for continuous scan. On the ground, GND ORIDE is required. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}).
 
 **The TADS bindings have no effect.**
-The TADS may be a crewmember's night vision sensor, in which case it is not available as a sight. With A3 Thermal Improvement loaded, the sensor bindings operate only with the DTV or DVO. See [TADS]({{ '/targeting/tads/' | relative_url }}).
+The TADS may be a crewmember's night vision sensor, in which case it is not available as a sight. With A3 Thermal Improvement loaded, A3TI's key operates in the sight with the DTV or DVO selected. See [TADS]({{ '/targeting/tads/' | relative_url }}).
 
 <span id="stinger"></span>**Stinger.**
 The mod does not include an air-to-air Stinger.

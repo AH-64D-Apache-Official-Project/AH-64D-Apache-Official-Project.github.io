@@ -42,6 +42,7 @@ The list is opened with `R6`{: .vab} ACQ on the FLT, ENG, TSD or WPN page, and o
 |---|---|---|
 | `R1`{: .vab} | PHS | Pilot helmet sight |
 | `R2`{: .vab} | GHS | CPG (gunner) helmet sight |
+| `R4`{: .vab} | RFI | The bearing of the selected [RFI]({{ '/weapons/ase/' | relative_url }}#rfi) emitter, or of the No. 1 emitter |
 | `R5`{: .vab} | FCR | The radar's next-to-shoot target |
 | `R6`{: .vab} | FXD | Fixed forward, along the aircraft's nose |
 | `B5`{: .vab} | point | The stored coordinate point, set on the [COORD page]({{ '/displays/mpd/tsd/' | relative_url }}#coord) |
@@ -49,17 +50,18 @@ The list is opened with `R6`{: .vab} ACQ on the FLT, ENG, TSD or WPN page, and o
 
 A point or FCR target can also be selected from the TSD map with the MPD cursor, using [CAQ]({{ '/displays/mpd/tsd/' | relative_url }}#caq).
 
-SKR and RFI are listed but not selectable. Any other button closes the list without a change.
+SKR is listed but not selectable. Any other button closes the list without a change.
 
 | Source | Pilot | CPG |
 |---|---|---|
 | PHS | With FCR as sight | Yes |
 | GHS | Yes | With TADS or FCR as sight |
 | FCR | Unless FCR is the sight | With HMD or TADS as sight |
+| RFI | With HMD as sight | With HMD or TADS as sight |
 | TADS | Yes | Unless TADS is the sight |
 | FXD, point | Yes | Yes |
 
-FCR requires the radar installed and operative; TADS requires the TADS powered and operative. A helmet source requires that crew station to be occupied. If the selected source becomes unavailable, FXD is used until it is restored.
+FCR requires the radar installed and operative; RFI requires the RFI on and an emitter; TADS requires the TADS powered and operative. A helmet source requires that crew station to be occupied. If the selected source becomes unavailable, FXD is used until it is restored.
 
 The defaults are TADS for the pilot and PHS for the CPG.
 

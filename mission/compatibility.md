@@ -1,7 +1,7 @@
 ---
 title: Compatibility
 lead: Built-in support for other mods, and the requirements for each.
-keywords: [compatibility, rhs, cup, pook, pracs, sam, acre, radio, doom, a3ti, zeus enhanced, mods]
+keywords: [compatibility, rhs, cup, pook, pracs, sam, acre, tfar, radio, jamming, ace, missile, doom, a3ti, zeus enhanced, mods]
 ---
 
 The compatibility patches are built into the mod. Each is activated when its mod is loaded and has no effect otherwise; no additional installation is required.
@@ -33,9 +33,17 @@ With ACRE2 loaded, the aircraft has a crew intercom and four radio racks, availa
 
 The radios are configured through the ACRE interaction menu. The intercom is off until selected on after entering the aircraft.
 
+## Radio jamming: ACRE2 and TFAR
+
+The [radar jammer]({{ '/weapons/ase/' | relative_url }}#radar-jammer) also jams radios ahead of the aircraft. With ACRE2, the received signal is weakened; a custom signal function already installed by the mission is kept. With TFAR, the radios' range is reduced. Chat messages are also scrambled.
+
+## ACE radar-guided missiles
+
+With ACE, the aircraft replaces ACE's Doppler radar seeker with one that a helicopter can defeat with ground clutter, chaff and low flight; see [Countermeasures]({{ '/weapons/ase/' | relative_url }}#countermeasures). The replacement applies to every missile in the mission that uses ACE's Doppler seeker.
+
 ## Thermal imagery: A3 Thermal Improvement
 
-With [A3 Thermal Improvement](https://steamcommunity.com/workshop/filedetails/?id=2041057379), the TADS FLIR uses its thermal image. The **Night vision** binding then belongs to A3TI, and the TADS sensor bindings operate only with the DTV or DVO selected. See [TADS]({{ '/targeting/tads/' | relative_url }}).
+With [A3 Thermal Improvement](https://steamcommunity.com/workshop/filedetails/?id=2041057379), A3TI's key selects its thermal image in the TADS, with the DTV or DVO selected; the TADS then uses the FLIR. The DTV and DVO bindings turn it off. See [TADS]({{ '/targeting/tads/' | relative_url }}).
 
 ## Zeus Enhanced
 

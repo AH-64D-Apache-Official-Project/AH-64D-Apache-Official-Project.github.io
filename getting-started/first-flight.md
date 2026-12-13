@@ -7,7 +7,7 @@ keywords: [first flight, tutorial, hover, takeoff, landing, beginner, quick star
 ## Setup
 
 1. Bindings – Set the cockpit cursor, flight controls and collective. See [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}).
-2. Control scheme – Select under **Addon Options → BradMick's HeliSim**. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim). Keyboard: **Casual** (**Keyboard Auto Pedal** is on by default). Stick and pedals: **Realistic**, with Keyboard Auto Pedal off.
+2. Control scheme – Bind the keyboard, HOTAS/gamepad or mouse cyclic and pedal bindings, and check the options under **Addon Options → BradMick's HeliSim**. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim). Keyboard: auto pedal and auto taxi are on by default.
 3. Editor – Place an **AH-64D BLOCK I** on an open area or airfield in daylight, with an **AH-64D Pilot** in the pilot crew station (rear), set playable; **Play Scenario**.
 {: .steps}
 
@@ -37,8 +37,8 @@ On downwind, complete the before landing check:
 
 1. Weapons – Safe; ground override – Off; nothing actioned in the high action display.
 2. ASE – Safe.
-3. Tail wheel – Locked; TAIL WHEEL button light off (not currently simulated).
-4. Parking brake – Released, handle in (not currently simulated).
+3. Tail wheel – Locked; TAIL WHEEL button light off.
+4. Parking brake – Released, handle in.
 5. Power – Sufficient for the approach.
 {: .steps}
 

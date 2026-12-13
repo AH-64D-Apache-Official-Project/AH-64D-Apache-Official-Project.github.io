@@ -18,7 +18,7 @@ The gun carries 300 rounds with the IAFS installed, or 1,200 rounds with the 1,2
 
 ## Operation
 
-The gun is actioned with the weapon action switch (WAS), {% include key.html id="fza_ah64_wasGun" %}. On the WPN page gun format, the crewmember selects the burst limit (10, 20, 50, 100 or ALL rounds per trigger pull) and the gun mode:
+The gun is actioned with the weapon action switch (WAS), {% include key.html id="fza_ah64_wasGun" %}, and fires at approximately 550 rounds per minute at any frame rate. On the WPN page gun format, the crewmember selects the burst limit (10, 20, 50, 100 or ALL rounds per trigger pull) and the gun mode:
 
 - **NORM**: the gun follows the selected sight.
 - **FXD**: the gun is fixed along the aircraft's centerline.
@@ -46,4 +46,4 @@ A target is engaged with the gun using the following sequence, known as SWARM:
 
 When the gun has failed with the gun actioned, the LOS reticle flashes.
 
-Barrel heating is simulated. Firing long bursts without allowing the barrel to cool results in a round cooking off in the chamber, which damages the gun turret and fails the gun.
+Barrel heating is simulated. Firing long bursts without allowing the barrel to cool results in a round cooking off in the chamber, with a bang and the sound of the mechanism breaking. The cook-off damages the gun turret and fails the gun for both crew stations. A failed gun does not cook off again.

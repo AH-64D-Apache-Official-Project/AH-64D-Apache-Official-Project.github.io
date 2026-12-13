@@ -31,7 +31,7 @@ Some aircraft common items are controlled by one crew station at a time:
 |---|---|
 | Fire control radar | The crew station that last selected FCR as its sight. Only that crew station can scan, slew and slave the radar. |
 | Night vision sensors | One crew station uses the PNVS and the other the TADS. **NVS Select PNVS/TADS** exchanges them. |
-| Weapons | One weapon at a time, held by the crew station that last actioned it. Both crew stations can hold rockets together. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}). |
+| Weapons | Each crew station holds and fires its own weapon. A weapon belongs to the crew station that last actioned it; both crew stations hold rockets together in a cooperative engagement. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}). |
 
 ## Changing crew stations
 

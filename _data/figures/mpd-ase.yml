@@ -1,6 +1,6 @@
 title: ASE page
 kind: mpd
-caption: 'ASE page with US equipment, all systems on and no threats detected. AUTOPAGE at ACQ.'
+caption: 'ASE page with US equipment, all systems on and no threats detected. AUTOPAGE at ACQ, radar jammer in STBY.'
 state:
   page: ASE
   src: { heading: 312 }
@@ -11,22 +11,23 @@ state:
     MFD_IND_ASE_IRJAM_STATE: 2
     MFD_IND_ASE_AUTOPAGE: 2
     MFD_IND_ASE_CHAFF_STATE: 1
-    MFD_IND_ASE_01_AZ: -1
-    MFD_IND_ASE_02_AZ: -1
-    MFD_IND_ASE_03_AZ: -1
-    MFD_IND_ASE_04_AZ: -1
-    MFD_IND_ASE_05_AZ: -1
-    MFD_IND_ASE_06_AZ: -1
-    MFD_IND_ASE_07_AZ: -1
+    MFD_IND_ASE_RFI_PWR: 2
+    MFD_IND_ASE_RJAM_STATE: 1
   t:
     MFD_TEXT_IND_WPN_CMS_QTY: '30'
     MFD_TEXT_IND_ASE_RLWR_COUNT: '0'
+    MFD_TEXT_IND_ASE_RFI_COUNT: '0'
+    MFD_TEXT_IND_ASE_WPT_HDG: '327'
 callouts:
 - { n: 1, x: 210, y: 40, side: t, label: CHAFF button, text: 'SAFE or ARM.' }
 - { n: 2, x: 500, y: 40, side: t, label: A/C heading status window, text: 'Aircraft heading. The ASE footprint is presented nose up.' }
-- { n: 3, x: 930, y: 245, side: r, label: IRJAM button, text: '**WARM**, then **OPER**. With British equipment, **MWS**.' }
+- { n: 3, x: 930, y: 245, side: r, label: IRJAM button, text: '**WARM**, then **OPER**.' }
 - { n: 4, x: 500, y: 180, side: t, label: ASE footprint, text: 'Threat indications are displayed on the footprint at their bearing relative to the ownship.' }
 - { n: 5, x: 500, y: 515, side: r, label: Ownship icon, text: '' }
 - { n: 6, x: 3, y: 520, side: l, label: AUTOPAGE buttons, text: 'The boxed threshold is selected.' }
 - { n: 7, x: 950, y: 815, side: r, label: RLWR button, text: 'On, with the number of RLWR threats displayed.' }
-- { n: 8, x: 210, y: 850, side: b, label: CHAFF status window, text: 'Chaff cartridges remaining; with British equipment, flares.' }
+- { n: 8, x: 210, y: 850, side: b, label: CHAFF status window, text: 'Chaff cartridges remaining.' }
+- { n: 9, x: 50, y: 345, side: l, label: RFI button, text: 'RFI on or off, with the number of emitters received.' }
+- { n: 10, x: 934, y: 566, side: r, label: CAQ button, text: 'Selects an RFI emitter with the MPD cursor.' }
+- { n: 11, x: 817, y: 992, side: b, snap: false, label: Radar jammer buttons, text: '**OFF**, **STBY** or **OPER**; the selection is boxed.' }
+- { n: 12, x: 500, y: 960, side: b, label: Waypoint bearing status window, text: 'Bearing to the active waypoint.' }

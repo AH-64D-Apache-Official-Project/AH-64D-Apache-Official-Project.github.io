@@ -8,7 +8,7 @@ redirect_from:
 
 ## HeliSim
 
-HeliSim is a complete replacement of the Arma 3 Advanced Flight Model (AFM). It is a separate mod, [**HeliSim Core**](https://steamcommunity.com/workshop/filedetails/?id=3806917476), which must be loaded. HeliSim provides a helicopter flight dynamics model that simulates airframe drag and rotor thrust, and expands the SFM+ stabilator system. It simulates main rotor torque, translational lift, ground effect, translating tendency, vortex ring state and autorotation. The AH-64D supplies its own aircraft data to HeliSim: weights, rotor, engines, transmission, fuel, hydraulics and electrical system.
+HeliSim is a complete replacement of the Arma 3 Advanced Flight Model (AFM). It is a separate mod, **HeliSim Core** 1.6.0 or later, which must be loaded; see [Installation]({{ '/getting-started/installation/' | relative_url }}#requirements). HeliSim provides a helicopter flight dynamics model that simulates airframe drag and rotor thrust, and expands the SFM+ stabilator system. It simulates main rotor torque, translational lift, ground effect, translating tendency, vortex ring state and autorotation. The AH-64D supplies its own aircraft data to HeliSim: weights, rotor, engines, transmission, fuel, hydraulics and electrical system.
 
 Engine, drive train and rotor limits are given in [Engines, drive train and rotor]({{ '/aircraft/engines/' | relative_url }}#indications-and-limits). Exceeding a limit beyond its time allowance damages the engine or drive train.
 
@@ -38,23 +38,37 @@ Maximum torque available, hover torque required and maximum gross weight for the
 
 ## Environment simulation
 
-The environment model sets the base pressure altitude and temperature the helicopter operates at. As the helicopter climbs, temperature decreases at a lapse rate of 2 °C per 1,000 ft. Each preset represents the average altitude and temperature of a region where common Arma maps are set. The preset is selected in **Aircraft Environmental Settings** ([Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim)).
+The environment model sets the base pressure altitude and temperature the helicopter operates at. Each preset represents the average altitude and mean temperature of a region where common Arma maps are set. The preset is a server setting, **Aircraft Environmental Settings** ([Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim)), so every aircraft in a mission is in the same environment.
 
-| Environment | Base pressure altitude | Base temperature |
+| Environment | Base pressure altitude | Mean temperature |
 |---|---|---|
 | Standard Day (ISA) | 0 ft | 15 °C |
-| Europe – Summer (default) | 800 ft | 20 °C |
-| Europe – Winter | 800 ft | 0 °C |
-| Middle East | 1,800 ft | 30 °C |
-| Central Asia – Summer | 5,000 ft | 30 °C |
-| Central Asia – Winter | 5,000 ft | −5 °C |
-| Asia | 3,100 ft | 25 °C |
+| Europe – Summer (default) | 800 ft | 18 °C |
+| Europe – Winter | 800 ft | −3 °C |
+| Middle East – Summer | 1,800 ft | 31 °C |
+| Middle East – Winter | 1,800 ft | 14 °C |
+| Central Asia – Summer | 5,000 ft | 22 °C |
+| Central Asia – Winter | 5,000 ft | −4 °C |
+| Asia – Summer | 3,100 ft | 21 °C |
+| Asia – Winter | 3,100 ft | −2 °C |
+
+Standard Day is fixed at sea level and 15 °C, dry. In the other presets the temperature follows the time of day: warmest through the afternoon and coldest at sunrise, by the mission's clock. The daily swing is in the air near the ground; above it the temperature decreases by approximately 2 °C per 1,000 ft. More overcast than usual for the region cools the afternoon and keeps the night milder, as does wind at night. Rain cools and moistens the air, and air density includes its moisture.
 
 Wind from the mission weather is included.
 
+## Wheels and suspension {#wheels}
+
+HeliSim runs the wheels: each main wheel and the tail wheel has a gas strut and damper, and the tires grip the ground and resist a turn. The aircraft is placed on its wheels when it is loaded, including on a slope.
+
+- The **parking brake** holds the main wheels. It is set with the pilot's PARK BRAKE handle or **Parking Brake - Release/Set**.
+- The **tail wheel** castors through 360° when unlocked. Locked, it is pinned once it is near center. It is locked with the TAIL WHEEL button or **Tail Wheel - Unlock/Lock**; see [Cockpit]({{ '/aircraft/cockpit/' | relative_url }}).
+- On the ground, auto pedal steers the taxi, and with the keyboard or mouse, auto taxi holds a taxi speed of 6 kt; see [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
+
+Cyclic authority fades with the collective lowered, so full cyclic at taxi power does not lift the tail wheel.
+
 ## Main rotor torque effect
 
-When collective is applied, torque increases and is transferred into the helicopter, turning the nose to the right. The pilot applies left pedal to counteract the rotation. This effect can be disabled in Addon Options for users without rudder pedals or a twist-grip joystick.
+When collective is applied, torque increases and is transferred into the helicopter, turning the nose to the right. The pilot applies left pedal to counteract the rotation. For players without rudder pedals or a twist-grip joystick, auto pedal works the pedals ([Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim)).
 
 ## Effective translational lift (ETL)
 

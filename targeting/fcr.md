@@ -32,7 +32,9 @@ A radar that loses power or is damaged displays `FCR FAIL`{: .mpd} on the HAD an
 | Scan | Binding | Function |
 |---|---|---|
 | Single scan | {% include key.html id="fza_ah64_fcrSingleScan" %} | One scanburst, then stops. Pressed again, stops early. |
-| Continuous scan | {% include key.html id="ActiveSensorsToggle" %} | Continuous scanbursts until deselected. |
+| Continuous scan | {% include key.html id="fza_ah64_fcrContinuousScan" %} | Continuous scanbursts until pressed again. During a single scan, changes it to continuous. |
+
+Both scan bindings operate only for the crew station that [owns the radar](#owner), and only where the radar can transmit (see Requirements). Arma's own **Toggle active sensors** binding has no function in the aircraft: the radar transmits only while the FCR is scanning.
 
 While the radar transmits, the HAD displays `FCR XMIT`{: .mpd}, and the scan wiper symbol moves across the scan sector with the antenna on the [FCR page]({{ '/displays/mpd/fcr/' | relative_url }}).
 
@@ -83,7 +85,7 @@ Detection is probabilistic. In each scanburst a target may be displayed in full 
 
 Targets are ranked: full intensity before partial intensity, then air defense, wheeled, tracked, helicopter, flyer, unknown. The FCR page, the HMD and the TSD NAV phase display the top 16; the TSD ATK phase displays all.
 
-The highest-priority target is the next-to-shoot (NTS), and the next is the alternate (ANTS). The owner steps the NTS through the top 16 with `L1`{: .vab} NTS on the FCR page or {% include key.html id="vehLockTargets" %}, with FCR as the sight. The NTS remains on its target while that target remains in the top 16.
+The highest-priority target is the next-to-shoot (NTS), and the next is the alternate (ANTS). The owner steps the NTS through the top 16 with `L1`{: .vab} NTS on the FCR page, with FCR as the sight. The NTS remains on its target while that target remains in the top 16.
 
 With FCR as the sight, the NTS can also be selected with the [MPD cursor]({{ '/displays/mpd/fcr/' | relative_url }}#cursor). TGT on the FCR page stores radar targets as target points `T01`{: .mpd} to `T50`{: .mpd}; see [TGT]({{ '/displays/mpd/fcr/' | relative_url }}#tgt).
 
@@ -96,7 +98,7 @@ Priority fire (PF) and no fire (NF) zones, drawn on the TSD [ZN page]({{ '/displ
 - Targets in the active PF zone rank above all others. After a scan, if the NTS is outside the PF zone and targets exist inside it, the NTS moves into the zone.
 - Targets in an active NF zone are not displayed on the FCR page, the TSD or the HMD, and cannot become the NTS or ANTS.
 
-Zones take effect from the next scan. The active zones are drawn on the GTM and ATM pages.
+Zones take effect from the next scan. The active zones are drawn on the GTM and ATM pages with the same dashes as on the TSD.
 
 ## Centerline {#centerline}
 
@@ -114,6 +116,19 @@ Some sight configurations point the centerline automatically:
 ## C-scope {#on-the-helmet}
 
 `T1`{: .vab} C SCP on the FCR page presents the FCR target symbols in the C-scope format on the HMD and the VIDEO page, or in TPM the terrain profile lines and obstacle symbols. It is crewstation independent.
+
+## RFI cued search {#cued}
+
+With the [RFI]({{ '/weapons/ase/' | relative_url }}#rfi) fitted and on, {% include key.html id="fza_ah64_fcrCued" %} points the radar at the No. 1 RFI emitter and performs one scanburst on it:
+
+- A ground emitter is searched in GTM (RMAP remains RMAP), an air emitter in ATM.
+- A fine bearing is searched with Zoom scan size, a coarse bearing with Wide.
+- Each press works the current No. 1 emitter.
+- An emitter more than 90° off the nose displays `LIMITS`{: .mpd} on the HAD; with no emitter, `RFI DATA?`{: .mpd}.
+
+Selecting an RFI symbol around the FCR scope with the [MPD cursor]({{ '/displays/mpd/fcr/' | relative_url }}#cursor) slews the centerline to it without scanning.
+
+A radar target that merges with an RFI emitter is displayed as an air defense unit with the emitter's characters, and ranks ahead of every target except those in the active PF zone. Merges clear when a new scan starts or the mode changes.
 
 ## Use with the TADS
 

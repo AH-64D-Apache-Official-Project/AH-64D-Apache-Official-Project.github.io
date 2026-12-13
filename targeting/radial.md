@@ -42,7 +42,9 @@ The pilot's menu contains HMD and, with the radar installed, FCR.
 | HMD | TRANS or CRUS (the other of the two) | HVR or BOB (the other of the two) |
 | LST (CPG) | AUTO, or OFF when in AUTO | MANUAL, or OFF when in MAN |
 
-The TADS and FCR menus list only the options that can be changed to; the current sensor, mode or size is omitted. FCR options require ownership of the radar. TADS options are gray while the TADS is a night vision sensor, and the sensor options are gray under the A3 Thermal Improvement FLIR.
+While linked (TADSL or FCRL as the CPG's sight), the TADS menu has an FCR sector at the right of its top arc that opens the FCR menu, and the FCR menu a TADS sector at the left of its top arc that opens the TADS menu. The TADS sector is hidden while the TADS is a night vision sensor. Neither sector changes the sight or the link.
+
+The TADS and FCR menus list only the options that can be changed to; the current sensor, mode or size is omitted. FCR options require ownership of the radar. TADS options are gray while the TADS is a night vision sensor. Selecting DTV or DVO turns A3 Thermal Improvement's image off.
 
 > The radial menu can share a binding with the Hatchet cockpit cursor, for example a mouse side button. With both bound to the same input, the radial menu opens and the cursor is restored afterward.
 {: .note}

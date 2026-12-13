@@ -27,7 +27,8 @@ Each control is operated with the cockpit cursor (see [Controls and bindings]({{
 | 6 | RTR BRK switch | PLT | 3-position switch on the power lever quadrant: OFF, BRK and LOCK. |
 | 7 | NVS MODE switch | Both | OFF, NORM (the night vision sensor follows the crewmember's head) or FIXED (the sensor is fixed forward). See [Night vision]({{ '/targeting/nvs/' | relative_url }}). |
 | | Power levers | PLT | One per engine, with OFF, IDLE and FLY detents. Selecting a detent moves the lever to it. With both engines at IDLE, advancing either lever to FLY advances both. |
-| | TAIL WHEEL button | Both | Locks and unlocks the tail wheel. Light on: unlocked; light off: locked. Not currently simulated; the `TW LOCK SEL`{: .mpd} advisory is displayed on the ground. |
+| | TAIL WHEEL button | Both | Locks and unlocks the tail wheel, with **Tail Wheel - Unlock/Lock** in HeliSim Flight Controls. UNLOCKED is lit while the tail wheel is unlocked and castors freely; once locked, the pin drops in when the wheel is near center. On the ground the `TW LOCK SEL`{: .mpd} or `TW UNLK SEL`{: .mpd} advisory is displayed. |
+| | PARK BRAKE handle | PLT | Sets or releases the parking brake on the main wheels. Clicking the handle toggles it; scrolling down sets it and scrolling up releases it. Also **Parking Brake - Release/Set** in HeliSim Flight Controls. Set when the aircraft is shut down. |
 | | EMER HYD button | Both | On the emergency panel beside the power levers. Applies utility hydraulic accumulator pressure to the flight controls on a loss of both hydraulic systems. See [Electrical, APU and hydraulics]({{ '/aircraft/electrical/' | relative_url }}#hydraulic-system). |
 
 ## Front panel

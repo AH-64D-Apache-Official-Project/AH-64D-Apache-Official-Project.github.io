@@ -188,11 +188,11 @@ The high action display (HAD) is located along the bottom of the flight and weap
 |---|---|---|---|
 | Sight select status | Top line, left | Selected sight: `P-HMD`{: .mpd} or `C-HMD`{: .mpd}, `TADS`{: .mpd}, `P-FCR`{: .mpd} or `C-FCR`{: .mpd}. Linked sights end in L: `TADSL`{: .mpd}, `C-FCRL`{: .mpd}. | [Sights]({{ '/targeting/sights/' | relative_url }}) |
 | Range and range source status | Top line, after the sight | Range and range source, for example `*3420`{: .mpd} or `M3.0`{: .mpd}. | [Range]({{ '/targeting/sights/' | relative_url }}#range) |
-| Weapon control status | Top line, right of center | Actioned weapon: `PGUN`{: .mpd}, `CRKT`{: .mpd}, `COOP`{: .mpd}, `CMSL`{: .mpd} and so on; the first letter is the crew station in control. | [Weapon action switch]({{ '/weapons/was/' | relative_url }}) |
+| Weapon control status | Top line, right of center | The weapon the other crew station has actioned: `PGUN`{: .mpd}, `PRKT`{: .mpd} or `PMSL`{: .mpd} for the CPG, `CGUN`{: .mpd}, `CRKT`{: .mpd} or `CMSL`{: .mpd} for the pilot; `COOP`{: .mpd} in a cooperative rocket engagement. | [Weapon action switch]({{ '/weapons/was/' | relative_url }}) |
 | Acquisition select status | Top line, right | Selected acquisition source. | [Acquisition source]({{ '/targeting/sights/' | relative_url }}#acq) |
 | Sight status | Bottom line, left | [Sight status](#sight-status) messages. | |
-| Weapon status | Bottom line, right of center | Weapon status messages. | [Weapon status]({{ '/weapons/was/' | relative_url }}#weapon-status) |
-| Weapon inhibit status | Center, above the lines | Safety and performance inhibits, `ALT LAUNCH`{: .mpd}, and for 3 seconds the number of a target just stored. | [Inhibits]({{ '/weapons/was/' | relative_url }}#inhibits) |
+| Weapon status | Bottom line, right of center | The status of the crew station's own weapon. | [Weapon status]({{ '/weapons/was/' | relative_url }}#weapon-status) |
+| Weapon inhibit status | Center, above the lines | Safety and performance inhibits of the crew station's own weapon, `ALT LAUNCH`{: .mpd}, and for 3 seconds the number of a target just stored. With British equipment, `CMDS CONSENT`{: .mpd} while a dispense waits for consent, in both crew stations. | [Inhibits]({{ '/weapons/was/' | relative_url }}#inhibits), [CMDS]({{ '/weapons/ase/' | relative_url }}#cmds) |
 
 </div>
 
@@ -208,7 +208,9 @@ One message is displayed at a time; the highest in the list takes priority.
 | `NVS FAIL`{: .mpd} | Pilot | PNVS failed |
 | `FCR FAIL`{: .mpd} | Both | Radar fault |
 | `TARGET DATA?`{: .mpd} | Both | No target data for the actioned weapon: FCR as sight with no next-to-shoot target, or RF missiles with TADS as sight and no target handed over. The launch is inhibited. |
-| `LIMITS`{: .mpd} | Both | Sight or night vision sensor at its limit of travel |
+| `RFI FAIL`{: .mpd} | Both | RFI on and failed, with FCR as sight or RFI as the acquisition source |
+| `RFI DATA?`{: .mpd} | Both | [RFI cued search]({{ '/targeting/fcr/' | relative_url }}#cued) with no RFI emitter |
+| `LIMITS`{: .mpd} | Both | Sight or night vision sensor at its limit of travel, or the RFI emitter more than 90° off the nose for a cued search |
 | `NVS FIXED`{: .mpd} | Both | NVS MODE switch at FIXED |
 | `LST CODE ?`{: .mpd} | CPG | LST set to a code letter with no code |
 | `LRFD CODE ?`{: .mpd} | CPG | LRFD set to a code letter with no code |

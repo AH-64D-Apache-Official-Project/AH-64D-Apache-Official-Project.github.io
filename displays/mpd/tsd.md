@@ -1,7 +1,7 @@
 ---
 title: Tactical situation display (TSD)
 lead: The TSD is the primary means of interacting with the helicopter's navigation system — phases, symbols, the WPT, RTE, THRT, ZN, PAN, COORD and ABR pages, and the procedures for points and routes.
-keywords: [tsd, tactical situation display, map, nav, atk, phase, scale, show, waypoint, route, threat, coord, abr, hsi, wind, endurance, cursor, frz, freeze, pan, zoom, caq, cursor acquisition, zn, zone, priority fire zone, no fire zone, pfz, nfz, trp, line, area, flot, flet, phase line]
+keywords: [tsd, tactical situation display, map, nav, atk, phase, scale, show, waypoint, route, route menu, rtm, reverse route, threat, obstacles, rfi, jam, coord, abr, hsi, wind, endurance, cursor, frz, freeze, pan, zoom, caq, cursor acquisition, zn, zone, priority fire zone, no fire zone, pfz, nfz, trp, line, area, flot, flet, phase line]
 seats: [PLT, CPG]
 redirect_from:
   - /mpd-tsd.html
@@ -20,7 +20,7 @@ The TSD has two phases, NAV and ATK, which provide decluttering options. The def
 | | NAV | ATK |
 |---|---|---|
 | Next waypoint status window | Displayed, unless deselected in SHOW | Not displayed |
-| FCR target symbols | The top 16 | All |
+| FCR target symbols | The top 16 | The top 16; with SHOW TOTAL TGTS/OBSTACLES, targets 17 to 256 as well |
 | Hazards | Always displayed | Selected in SHOW |
 
 ## Symbols
@@ -32,11 +32,13 @@ The TSD has two phases, NAV and ATK, which provide decluttering options. The def
 | Direct-to line | Green line from the point where direct-to was selected to the destination |
 | Coordinate point icons | Waypoint/hazard (WPTHZ), control measure (CTRLM) and target/threat (THRT/TGT) icons; see [Points and routes]({{ '/mission/points/' | relative_url }}) |
 | Friendly units | Blue symbols for friendly vehicles and aircraft reported over the datalink |
-| FCR target symbols | As on the [FCR page]({{ '/displays/mpd/fcr/' | relative_url }}); at the 25 and 50 km scales, small yellow squares |
+| FCR target symbols | As on the [FCR page]({{ '/displays/mpd/fcr/' | relative_url }}); at the 25 and 50 km scales, small yellow squares. Targets 17 to 256 (ATK phase, SHOW) are half size and dim; the NTS and ANTS are always full size |
+| Obstacle symbols | Obstacles found by the radar in TPM, while it remains in TPM; see [SHOW](#show) |
 | Shot-at icon | An X at each location at which a Hellfire missile has been launched |
 | RLWR threat icons | On the ASE footprint at their bearing; launch mode flashes. See [ASE]({{ '/weapons/ase/' | relative_url }}) |
+| RFI emitter symbols | On the ASE footprint at their bearing. See [RFI]({{ '/weapons/ase/' | relative_url }}#rfi) |
 | TADS footprint symbol | With TADS as the CPG's selected sight: a line from the ownship symbol to the TADS range, with a crosshair at its end |
-| FCR footprint symbol | With FCR as sight (or the CPG linked TADS-FCR): the scan sector to 8 km; green for continuous scan or idle, white for a single scan |
+| FCR footprint symbol | With FCR as sight (or the CPG linked TADS-FCR): the scan sector to 8 km; green for continuous scan or idle, white for a single scan. In TPM, the TPM coverage to 2.5 km, shaped as on the FCR page |
 | Zones | Priority fire (PF) zones white, no fire (NF) zones yellow; see [Zones on the map](#zones-on-the-map) |
 | LINE and AREA icons | Lines and engagement areas from the [DTC]({{ '/mission/planner/' | relative_url }}#dtc) |
 
@@ -54,6 +56,7 @@ The TSD has two phases, NAV and ATK, which provide decluttering options. The def
 | `R4`{: .vab} | `CAQ`{: .mpd} | Cursor acquisition; see [CAQ](#caq) |
 | `R5`{: .vab} | `FRZ`{: .mpd} | Freezes the map; see [FRZ](#frz) |
 | `R6`{: .vab} | `ACQ`{: .mpd} | [Acquisition source]({{ '/targeting/sights/' | relative_url }}#acq) list |
+| `L5`{: .vab} | `JAM`{: .mpd} | While the [radar jammer]({{ '/weapons/ase/' | relative_url }}#radar-jammer) is on: STBY or OPER |
 | `B1`{: .vab} | | MENU page |
 | `B2`{: .vab} | `PHASE`{: .mpd} | NAV or ATK |
 | `B3`{: .vab} | `ZN`{: .mpd} | [ZN](#zn) zone page |
@@ -93,7 +96,7 @@ Points outside the map border cannot be selected.
 3. Cursor Enter – Press. The point becomes the acquisition source.
 {: .steps}
 
-An FCR target selected with CAQ is stored as target point `T50`{: .mpd} and becomes the acquisition source; with the radar owned by that crew station, it also becomes the NTS. CAQ ends when a point is selected, when CAQ is selected again, or when the TSD top level is exited.
+An FCR target selected with CAQ is stored as target point `T50`{: .mpd} and becomes the acquisition source; with the radar owned by that crew station, it also becomes the NTS. An RFI emitter selected with CAQ becomes the selected emitter. Low priority FCR targets (17 to 256) can be selected only while they are displayed. CAQ ends when a point is selected, when CAQ is selected again, or when the TSD top level is exited.
 
 ## PAN {#pan}
 
@@ -119,6 +122,8 @@ Along the bottom of the TSD page in the NAV phase:
 - **ENDR**: endurance status window: total fuel endurance at the present power setting;
 - **WIND**: wind direction/velocity status window; CALM below 5 kt.
 
+The heading status window below the ASE footprint displays the bearing to the active waypoint, blank with none.
+
 ## SHOW {#show}
 
 The SHOW page manages the symbology displayed on the TSD page during the selected phase. A filled box beside a label indicates the item is displayed.
@@ -134,14 +139,16 @@ The SHOW page manages the symbology displayed on the TSD page during the selecte
 | `R1`{: .vab} | CONTROL MEASURES (green) | Same |
 | `R2`{: .vab} | ENEMY UNITS (red control measures) | Same |
 | `R3`{: .vab} | FRIENDLY UNITS (blue control measures, and friendly units from the datalink) | Same |
+| `R4`{: .vab} | RFI THREATS | Same |
 | `R5`{: .vab} | RLWR THREATS | Same |
+| `R6`{: .vab} | OBSTACLES: TPM obstacles (default on) | TOTAL TGTS/OBSTACLES: FCR targets 17 to 256 and TPM obstacles (default off) |
 | `B3`{: .vab} | ENDR | Same |
 | `B4`{: .vab} | | SHOT: shot-at icons |
 | `B5`{: .vab} | WIND | Same |
 | `B6`{: .vab} | | HAZARDS |
 | `L6`{: .vab} | TSD page | Same |
 
-Active zones are always displayed. RFI THREATS and OBSTACLES are not simulated.
+Active zones are always displayed.
 
 ## Data entry
 
@@ -184,7 +191,7 @@ The point takes the next free number of its type and becomes the selected point.
 
 ## RTE {#rte}
 
-`B5`{: .vab} RTE builds the route. The route POINT buttons are on the right, `R2`{: .vab} to `R5`{: .vab}, with the first point at the bottom; the route scroll buttons, `R1`{: .vab} and `R6`{: .vab}, scroll the list. The active destination point is boxed.
+`B5`{: .vab} RTE builds the current route; its name is displayed in the route bracket. The route POINT buttons are on the right, `R2`{: .vab} to `R5`{: .vab}, with the first point at the bottom; the route scroll buttons, `R1`{: .vab} and `R6`{: .vab}, scroll the list. The active destination point is boxed.
 
 | Button | Label | Function |
 |---|---|---|
@@ -192,8 +199,22 @@ The point takes the next free number of its type and becomes the selected point.
 | `L3`{: .vab} | `DEL`{: .mpd} | A route POINT button is pressed to remove that point from the route |
 | `L4`{: .vab} | `DIR`{: .mpd} | Direct-to: a route POINT button, or `L1`{: .vab} POINT> for any stored point |
 | `L5`{: .vab} | `RVW`{: .mpd} | Review: a route POINT button displays that point's data in the RTE review status window; pressed again, clears it |
+| `L6`{: .vab} | `RTM`{: .mpd} | [Route menu](#rtm) |
 
-RTM is not simulated.
+### Route menu (RTM) {#rtm}
+
+`L6`{: .vab} on the RTE page opens the route menu, for the ten routes. `T1`{: .vab}–`T5`{: .vab} show five routes, each with a window listing its first six points; `B2`{: .vab} and `B3`{: .vab} change between the two pages of routes. The current route's name is boxed, with CURRENT above it.
+
+| Button | Label | Function |
+|---|---|---|
+| `L4`{: .vab} | `NEW`{: .mpd} | Default. A route button makes that route current, with its first point as the next waypoint |
+| `L5`{: .vab} | `DELETE`{: .mpd} | A route button selects a route to delete; its name is displayed at `L1`{: .vab}, with `L2`{: .vab} YES and `L3`{: .vab} NO. YES empties the route. Deleting the current route clears the active point, unless a direct-to off the route is active |
+| `R5`{: .vab} | `REVERSE ROUTE`{: .mpd} | Reverses the current route. A direct-to is kept |
+| `L6`{: .vab} | `ROUTE MENU`{: .mpd} | Returns to RTE |
+| `B1`{: .vab} | | MENU page |
+| `B4`{: .vab}–`B6`{: .vab} | | WPT, TSD and THRT |
+
+The map is not displayed on the route menu. Route names are up to five letters or numbers, set in the [mission planner]({{ '/mission/planner/' | relative_url }}#dtc) and carried on the DTC; the defaults are ALPHA, BRAVO, DELTA, ECHO, HOTEL, INDIA, KILO, LIMA, MIKE and OSCAR.
 
 ### Updating the current direct-to waypoint
 

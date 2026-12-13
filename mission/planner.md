@@ -1,13 +1,13 @@
 ---
 title: Mission planner
 lead: The ground planning screen — loadout, fuel, weight and performance, application, saved loadouts, and the data transfer cartridge (DTC).
-keywords: [mission planner, loadout, planning, fuel, weight, performance, rearm, apply, save, pylons, fcr, iafs, dtc]
+keywords: [mission planner, loadout, planning, fuel, weight, performance, rearm, apply, apply to acft, config manager, export, import, json, save, pylons, fcr, iafs, dtc, route names, seat lock]
 seats: [PLT, CPG]
 ---
 
 ## Access
 
-The planner is opened with ACE interaction, with the aircraft on the ground and stationary:
+The planner is opened with ACE interaction, with the aircraft on the ground (including a ship's deck or a platform) and stationary:
 
 - within 15 m of the aircraft: **Interact → Mission Planner**; or
 - in the aircraft: **Self-interact → Mission Planner**.
@@ -25,10 +25,10 @@ The Hatchet cockpit cursor is paused while the planner is open.
 | IAFS / Magazine | The IAFS with 300 gun rounds, or the 1,200-round magazine |
 | Pylons 1–4 | For each wing station: empty, an **M-261** rocket launcher with a rocket type in each zone, an **M-299** Hellfire launcher with a missile type on each rail, or a 230-gallon external tank |
 | Cannon | Rounds, up to 300 or 1,200 |
-| Fuel | Gallons in the forward (155), aft (220), center (100, with the IAFS) and external tanks |
+| Fuel | Gallons in each tank: forward (155), aft (220), center (100, with the IAFS) and the external tanks fitted. The percentage fills forward and aft together, each to the same share of its capacity, then the center tank, then the external tanks |
 | Tail number | The number painted on the tail |
 
-Changing the radar, or exchanging the IAFS and magazine, is marked with a warning: it requires approximately 300 seconds with ACE timings.
+Changing the radar, or exchanging the IAFS and magazine, is marked with a warning: it requires 300 seconds in Per Item mode.
 
 ## Weight and performance
 
@@ -40,28 +40,52 @@ For the pressure altitude and temperature at the aircraft's location, the planne
 
 These values use the same aircraft data as the [PERF page]({{ '/displays/mpd/perf/' | relative_url }}). A loadout with no power margin is reduced before flight.
 
-## Applying a configuration
+## Applying a configuration {#apply}
 
-**Apply Config** loads the aircraft with the planned configuration. The time required depends on the server's **Rearm Mode** setting ([Addon settings]({{ '/getting-started/settings/' | relative_url }})):
+**Apply to ACFT** loads the aircraft with the planned configuration. It is lit yellow while the planner differs from the aircraft. A panel lists each step as it is made, with a progress bar, warnings and the result; **Cancel**, Esc or closing the planner stops the apply. A gun or fuel step stopped part way keeps what it had done.
+
+The time required depends on the server's **Rearm Mode** setting ([Addon settings]({{ '/getting-started/settings/' | relative_url }})):
 
 | Mode | Time |
 |---|---|
 | Instant | None |
 | 30 Seconds | 30 seconds for the complete change |
-| ACE Settings | ACE rearm times per store; 300 seconds for the radar or the IAFS exchange |
+| Per Item | 5 seconds per pylon station, 1 second per rocket, 5 seconds per 50 gun rounds, 300 seconds for the radar or the IAFS exchange, 30 seconds for the mission equipment, 10 seconds for the tail number, and fuel at the server's **Fuel Rate** (8 L/s by default) |
 
-Unless the server allows otherwise, supplies are required nearby:
+The rearm time displayed on the page is built from the same steps. If no fuel tank was changed in the planner, the aircraft's fuel is left as it is.
 
-- **Ammunition, pylons and gun**: an ACE ammunition source within the ACE pylon search distance (15 m by default); its supply is consumed.
-- **Fuel**: an ACE fuel source within hose reach (12 m by default); the fuel added is taken from it.
+Unless the server allows otherwise, supplies are required within the server's **Source Distance** (25 m by default):
 
-**FARP Status** indicates whether a source is in reach. **Close Without Applying** discards the changes.
+- **Ammunition, pylons and gun**: an ACE ammunition source, or a vehicle with Arma ammunition cargo. With limited ACE supply, the supply is consumed, and the **AMMO TYPES** list shows what the remaining supply buys.
+- **Fuel**: an ACE fuel source, or a vehicle with Arma fuel cargo. Only the net increase is taken from it. If it holds less, the forward and aft tanks are filled first, then the center tank, then the external tanks.
+
+**FARP Status** lists the sources in reach, or Not Required. With the server's **Rearm New Pylons** setting off, rocket and missile stations the apply fits or changes are fitted empty, fired rockets and missiles are not reloaded, and a notice under FARP Status says so; they are then rearmed by hand from an ammunition source.
+
+Chaff and flares are restocked when an apply ends. Pylons set on the pilot's station in the editor, by Zeus or by a script are moved to the CPG's.
+
+### In multiplayer
+
+- The pilot applies from the pilot's seat, or anyone applies from outside the aircraft with no other player aboard. An apply from the CPG's seat of an aircraft another machine controls is refused.
+- The apply waits until the machine controlling the aircraft also controls the CPG's turret, where the pylons and gun are. If that takes more than 30 seconds, nothing is changed and the panel says why.
+- With the server's **Lock Seats During Pylon Changes** setting on (default), every seat is locked from the start of the apply until the new loadout has reached the server and the players near the aircraft, so nobody can get in and undo it. Each seat then gets back its previous lock. With the setting off, someone getting in stops the apply.
+- After the last step the controls stay locked until the loadout has reached the other machines, up to 15 seconds. An Instant apply by the pilot can take approximately 6 seconds.
+
+Refusals and warnings are displayed in the panel. If the planner has been closed, the result is displayed as a hint. Closing the planner with changes not applied asks to confirm (**Not Applied**); **Close Without Applying** discards them.
 
 ## Saved loadouts
 
-A loadout is named and saved with **Save**. Saved loadouts are kept in the player's Arma profile and are available in any mission. **Load** restores one; **Delete** removes it.
+**CONFIG MANAGER** opens the saved loadouts. **OWN** saves are kept in the player's Arma profile and are available in any mission; **MISSION** saves are shared with every player in the mission, including players who join later, until the mission ends.
 
-**Push to Mission** saves the loadout to the mission instead of the profile, for every player in the mission. It remains until the mission ends, and only the player who pushed it can delete it.
+| Button | Function |
+|---|---|
+| Save | Saves the planner's loadout under the name entered; a save of the same name is overwritten after a confirmation |
+| Load | Loads the selected save into the planner. Loading a save that differs from the aircraft lights Apply to ACFT |
+| Push to Mission | Saves the loadout to the mission |
+| Delete | Deletes the selected save |
+| Export | Puts the loadout in the text box and on the clipboard, as JSON: the pylons with their rocket counts, external tanks, gun rounds, mission equipment, tail number and the fuel in each tank. This is the format the editor's **Loadout Config** attribute takes |
+| Import | Loads JSON pasted in the text box: an export, a saved loadout, or a loadout from the loadout website |
+
+Only the player who saved a mission loadout can overwrite or delete it. Names may contain accented and non-Latin letters.
 
 ## Data transfer cartridge (DTC) {#dtc}
 
@@ -78,7 +102,7 @@ The DTC carries mission data into the aircraft: points, routes, lines, engagemen
 | Lines | 15 lines: phase (PL), boundary (BL), FLOT, FLET and FSCL |
 | Routes | Routes 1 to 10 |
 
-Each tab has its list on the left and an Arma map on the right. The list sets each point's ident, free text (three characters), height above ground and order, or deletes it. A line's ident is its type, up to five characters in total.
+Each tab has its list on the left and an Arma map on the right. On the **Routes** tab, **Route name** sets the selected route's name, up to five letters or numbers. The list sets each point's ident, free text (three characters), height above ground and order, or deletes it. A line's ident is its type, up to five characters in total.
 
 ### Map
 
@@ -97,8 +121,7 @@ A corner that would make an area's or zone's sides cross is rejected.
 
 On the **Routes** tab, a route is selected, **Add Points** pressed, and points selected on the map, up to 50. **Remove Last** and **Clear** remove them.
 
-> The aircraft flies route 1. The other routes are carried on the DTC but cannot yet be selected on the TSD.
-{: .note}
+The current route is selected in the cockpit on the TSD [route menu]({{ '/displays/mpd/tsd/' | relative_url }}#rtm). A DTC without route names leaves the aircraft's names as they are.
 
 ### DTC controls
 
