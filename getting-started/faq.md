@@ -18,7 +18,7 @@ Every cockpit switch and MPD button has a binding under **AH-64D Official Projec
 See [Start-up]({{ '/flying/startup/' | relative_url }}).
 
 **The mod does not load, or the aircraft is not listed.**
-A required mod is not loaded. HeliSim Core 1.6.0 or later and CBA_A3 3.16 or later are required. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
+A required mod is not loaded. HeliSim Core 1.6.1 or later and CBA_A3 3.16 or later are required. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
 
 **The UFD displays `VERS MISM`{: .mpd}.**
 The mod's files are from different builds. The files are verified in Steam, or the release is reinstalled. See [DMS]({{ '/displays/mpd/dms/' | relative_url }}#ver).

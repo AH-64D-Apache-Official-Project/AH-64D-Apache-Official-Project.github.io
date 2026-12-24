@@ -15,7 +15,7 @@ The AH-64D mod requires four other mods. All five must be loaded on every client
 | [CBA_A3](https://steamcommunity.com/workshop/filedetails/?id=450814997), version 3.16 or later | Addon settings, key bindings and the event system |
 | [ACE3](https://steamcommunity.com/workshop/filedetails/?id=463939057) | Laser codes, Hellfire guidance and the rearm framework |
 | [Hatchet Interaction Framework](https://steamcommunity.com/workshop/filedetails/?id=2941986336) | The cockpit cursor, for operating switches and buttons |
-| HeliSim Core, version 1.6.0 or later: [BradMick's HeliSim Dev Branch](https://steamcommunity.com/workshop/filedetails/?id=3855063970) until 1.6.0 is released as [BradMick's HeliSim](https://steamcommunity.com/workshop/filedetails/?id=3806917476) | The flight model and aircraft systems: engines, electrical, hydraulics, fuel, rotor, wheels |
+| [BradMick's HeliSim](https://steamcommunity.com/workshop/filedetails/?id=3806917476) (HeliSim Core), version 1.6.1 or later | The flight model and aircraft systems: engines, electrical, hydraulics, fuel, rotor, wheels |
 | **AH-64D Apache Longbow** | This mod |
 
 ### Optional

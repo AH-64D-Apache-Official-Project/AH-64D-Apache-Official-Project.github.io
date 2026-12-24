@@ -8,7 +8,7 @@ redirect_from:
 
 ## HeliSim
 
-HeliSim is a complete replacement of the Arma 3 Advanced Flight Model (AFM). It is a separate mod, **HeliSim Core** 1.6.0 or later, which must be loaded; see [Installation]({{ '/getting-started/installation/' | relative_url }}#requirements). HeliSim provides a helicopter flight dynamics model that simulates airframe drag and rotor thrust, and expands the SFM+ stabilator system. It simulates main rotor torque, translational lift, ground effect, translating tendency, vortex ring state and autorotation. The AH-64D supplies its own aircraft data to HeliSim: weights, rotor, engines, transmission, fuel, hydraulics and electrical system.
+HeliSim is a complete replacement of the Arma 3 Advanced Flight Model (AFM). It is a separate mod, **HeliSim Core** 1.6.1 or later, which must be loaded; see [Installation]({{ '/getting-started/installation/' | relative_url }}#requirements). HeliSim provides a helicopter flight dynamics model that simulates airframe drag and rotor thrust, and expands the SFM+ stabilator system. It simulates main rotor torque, translational lift, ground effect, translating tendency, vortex ring state and autorotation. The AH-64D supplies its own aircraft data to HeliSim: weights, rotor, engines, transmission, fuel, hydraulics and electrical system.
 
 Engine, drive train and rotor limits are given in [Engines, drive train and rotor]({{ '/aircraft/engines/' | relative_url }}#indications-and-limits). Exceeding a limit beyond its time allowance damages the engine or drive train.
 

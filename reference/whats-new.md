@@ -4,7 +4,7 @@ lead: The big changes since 2.2.8, the last full release, with links to where ea
 keywords: [whats new, new, changes, release, 3.0, helisim, ihadss, helmet, tpm, rmap, video, radial, minigames, rfi, radar jammer, hidas, cmds, suspension, sound, multicrew, mission planner, manual]
 ---
 
-> Version 3.0 needs **HeliSim Core 1.6.0** or later (the HeliSim Dev Branch until 1.6.0 is released) and **CBA_A3 3.16** or later. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
+> Version 3.0 needs **HeliSim Core 1.6.1** or later and **CBA_A3 3.16** or later. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
 {: .note}
 
 The first sections are new since the 2.3 release candidates. [Also new since 2.2.8](#since-228) lists what those pre-releases added.
